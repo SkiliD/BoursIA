@@ -1,0 +1,4 @@
+date_passage,duree_s,mode,actifs_demandes,actifs_ok,prix_recus,prix_nouveaux,prix_ecrits,operations_ecrites,series_bce_ok,valeurs_bce,anomalies,commentaire
+2026-11-29T15:50:22,421.6,complet,131,131,164768,164768,164768,636,11,14061,58,
+2026-11-29T15:58:55,64.9,incrémental,131,131,649,0,649,1,11,14061,58,
+2026-11-29T16:02:39,72.8,incrémental,131,131,649,0,649,1,11,14061,58,

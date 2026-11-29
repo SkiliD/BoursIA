@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plateforme BoursIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Projets"><a href="index.html" data-id="accueil" aria-current="page">Accueil</a><a href="preambule.html" data-id="preambule">Préambule</a><a href="projet-marche.html" data-id="marche">MARCHÉ</a><a href="projet-ref.html" data-id="ref">RÉF</a><a href="projet-docs.html" data-id="docs">DOCS</a><a href="projet-rag.html" data-id="rag">RAG</a><a href="projet-valo.html" data-id="valo">VALO</a><a href="projet-prev.html" data-id="prev">PRÉV</a><a href="projet-risque.html" data-id="risque">RISQUE</a><a href="projet-ptf.html" data-id="ptf">PTF</a><a href="projet-app.html" data-id="app">APP</a><a href="projet-amf.html" data-id="amf">SIGNAUX-AMF</a><a href="projet-news.html" data-id="news">NEWS</a><a href="projet-analyste.html" data-id="analyste">ANALYSTE</a><a href="projet-esg.html" data-id="esg">ESG</a><a href="projet-groupe.html" data-id="groupe">GROUPE</a><a href="projet-sources.html" data-id="sources">SOURCES</a><a href="glossaire.html" data-id="glossaire">Glossaire</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="view" id="v-accueil">
+    <section class="hero">
+      <div class="label">Clinique de l'IA · MSc AIB et MSc IAGA · aivancity 2026-2027</div>
+      <h1>BoursIA, l'analyse des sociétés cotées et des marchés augmentée par l'IA</h1>
+      <p class="lead">Un analyste ou un gérant doit suivre des dizaines de sociétés, lire des rapports de 400 pages, surveiller les risques de ses portefeuilles et comprendre chaque jour ce qui a bougé. Pendant la clinique, vous construisez la plateforme professionnelle qui rassemble données de marché, documents officiels, prévisions et analyses, chaque chiffre renvoyant à sa source.</p>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><b>15 projets</b><span>9 obligatoires et 6 au choix, réalisés par vagues</span></div>
+      <div class="fact"><b>Data + ML + IA générative + IA agentique</b><span>séries temporelles, RAG, agents, dans chaque projet</span></div>
+      <div class="fact"><b>Données publiques et officielles</b><span>BCE, AMF, rapports ESEF, Euronext</span></div>
+      <div class="fact"><b>Pour des professionnels</b><span>gestion d'actifs, banque, assurance, fintech, régulateurs</span></div>
+    </div>
+
+    <section class="block">
+      <h2>Pour qui ?</h2>
+      <p>BoursIA s'adresse uniquement à des professionnels. Elle repose sur deux piliers : les <b>émetteurs</b> (les sociétés cotées, leurs comptes, documents et événements) et les <b>actifs</b> (les instruments financiers, leurs prix, leurs risques et leurs liens entre eux).</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Client</th><th>Sa question</th></tr></thead>
+          <tbody>
+            <tr><td><b>Analyste financier</b> (société de gestion, banque)</td><td>« Comment se situe cette société, que valent ses résultats, quels risques cite-t-elle ? »</td></tr>
+            <tr><td><b>Gérant de portefeuille</b></td><td>« Quels risques pèsent sur mes positions ? Qu'est-ce qui a bougé aujourd'hui, et pourquoi ? »</td></tr>
+            <tr><td><b>Risques et conformité</b></td><td>« Quels événements réglementaires et quels risques concernent les sociétés que nous suivons ? »</td></tr>
+            <tr><td><b>Relations investisseurs</b> d'une société cotée</td><td>« Comment sommes-nous valorisés et perçus par rapport à notre secteur ? »</td></tr>
+            <tr><td><b>Analyste ESG</b></td><td>« Que disent vraiment ses rapports de durabilité, et la trajectoire est-elle tenue ? »</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Le périmètre</h2>
+      <ul class="clean">
+        <li><b>Les sociétés françaises du SBF 120</b> (les 120 plus grandes capitalisations de Paris) d'abord, l'Europe en option.</li>
+        <li><b>Des prix quotidiens</b> : ouverture, plus haut, plus bas, clôture, volume, et clôture ajustée des dividendes et des divisions d'actions. Pas de prix intrajournaliers.</li>
+        <li><b>Un historique de 10 ans</b> pour la composition des indices, afin d'éviter le biais du survivant dans les backtests.</li>
+      </ul>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Classe d'actifs</th><th>Données gratuites</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td>Actions, indices, ETF</td><td>yfinance (non officielle, usage personnel et recherche), Alpha Vantage et Twelve Data en secours</td><td>Inclus</td></tr>
+            <tr><td>Devises</td><td>Taux de référence officiels de la BCE, par API</td><td>Inclus</td></tr>
+            <tr><td>Taux d'intérêt et obligations d'État</td><td>Courbes de taux de la BCE et de la Banque de France</td><td>Inclus</td></tr>
+            <tr><td>Cryptoactifs</td><td>API publiques (CoinGecko)</td><td>Option</td></tr>
+            <tr><td>Obligations d'entreprises, produits dérivés</td><td>Quasiment pas de données gratuites</td><td>Exclus</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Prévisions et recommandations : le cadre</h2>
+      <p>Construire et évaluer des modèles de prévision dans un cadre pédagogique n'est pas interdit. Ce qui est réglementé, c'est de <b>conseiller un client</b> (une activité soumise à agrément) ou de <b>diffuser des recommandations au public</b> (règlement européen sur les abus de marché). BoursIA est un outil d'aide à la décision pour des professionnels agréés, qui restent responsables de leurs décisions.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Autorisé</th><th>À éviter</th></tr></thead>
+          <tbody>
+            <tr><td>Prévisions de cours, de rendements, de volatilité, avec leur fourchette statistique</td><td>Formulations de conseil adressées à un particulier (« achetez », « vendez »)</td></tr>
+            <tr><td>Scores, valorisation comparée à l'historique et au secteur</td><td>Diffusion publique de recommandations sur un titre</td></tr>
+            <tr><td>Simulations de portefeuille sur l'historique</td><td>Portefeuille conseillé à un client précis</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><b>Chaque prévision affiche</b> son intervalle d'incertitude, sa performance mesurée face à la référence naïve (« demain = aujourd'hui ») et la mention « projection statistique ».</p>
+        <p><b>Chaque backtest affiche</b> « les performances passées ne préjugent pas des performances futures ».</p>
+        <p><b>Une charte de rédaction neutre</b>, commune à tous les projets, liste les formulations à éviter. Les agents doivent la respecter, et des tests le vérifient automatiquement.</p>
+        <p><b>En cas de commercialisation</b> de l'outil, une validation par un juriste sera nécessaire.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Ce que fait la plateforme</h2>
+      <ul class="clean">
+        <li><b>Collecte</b> chaque jour les prix des actions, indices, ETF, devises et taux, et les ajuste des opérations sur titres.</li>
+        <li><b>Rassemble</b> les rapports annuels et les communiqués de résultats des sociétés cotées.</li>
+        <li><b>Répond</b> en langage naturel aux questions sur ces rapports, en citant ses sources.</li>
+        <li><b>Calcule</b> les ratios, la valorisation et un score de qualité financière.</li>
+        <li><b>Prévoit</b> les cours, les rendements et la volatilité, avec leur incertitude et une évaluation honnête.</li>
+        <li><b>Mesure</b> les risques : volatilité, VaR, corrélations, régimes de marché, stress tests.</li>
+        <li><b>Construit et simule</b> des portefeuilles avec différentes méthodes.</li>
+        <li><b>Surveille</b> les déclarations à l'AMF, les actualités, les indicateurs ESG et la structure des groupes.</li>
+        <li><b>Rédige</b> des notes d'analyse et une synthèse de marché quotidienne.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Architecture</h2>
+      <p>Les données passent par une base PostgreSQL commune. Les traitements passent par des API, exposées aussi en MCP (Model Context Protocol, le standard qui permet aux agents d'IA d'utiliser des outils). Cliquez sur un projet pour ouvrir sa fiche.</p>
+      <div class="archi" id="archi">
+  <div class="layer"><div class="layer-name">Collecte</div><div class="layer-items"><a class="node" href="projet-marche.html"><span class="code">MARCHÉ</span><span class="t">Données de marché</span><span class="s">Prix quotidiens des actions, indices, ETF, devises et taux</span></a><a class="node" href="projet-docs.html"><span class="code">DOCS</span><span class="t">Documents réglementés</span><span class="s">Rapports annuels ESEF et communiqués de résultats</span></a><a class="node" href="projet-amf.html"><span class="code">SIGNAUX-AMF</span><span class="t">Signaux réglementaires de l'AMF</span><span class="s">Dirigeants, franchissements de seuils, positions courtes</span></a><a class="node" href="projet-news.html"><span class="code">NEWS</span><span class="t">Actualités, sentiment et événements</span><span class="s">Sentiment par société, types d'événements, synthèses</span></a><a class="node" href="projet-sources.html"><span class="code">SOURCES</span><span class="t">Ajout automatique de sources</span><span class="s">Pages « investisseurs », émetteurs d'ETF, régulateurs européens</span></a></div></div>
+  <div class="flow"><div></div><div>écrivent dans la base, rattachées aux ISIN et aux LEI</div></div>
+  <div class="layer"><div class="layer-name">Données</div><div class="layer-items"><a class="node" href="projet-ref.html"><span class="code">RÉF</span><span class="t">Référentiel et qualité</span><span class="s">Identifiants, opérations sur titres, compositions des indices et des ETF</span></a><div class="node data"><span class="code">PostgreSQL</span><span class="t">Base commune</span><span class="s">prix, titres, documents, passages, prévisions, risques, portefeuilles</span></div></div></div>
+  <div class="flow"><div></div><div>lue par les services</div></div>
+  <div class="layer"><div class="layer-name">Services (API + MCP)</div><div class="layer-items"><a class="node" href="projet-rag.html"><span class="code">RAG</span><span class="t">RAG sur les rapports annuels</span><span class="s">Questions en langage naturel sur les rapports, réponses citées</span></a><a class="node" href="projet-valo.html"><span class="code">VALO</span><span class="t">Ratios et valorisation</span><span class="s">Rentabilité, solidité, multiples, score de qualité financière</span></a><a class="node" href="projet-prev.html"><span class="code">PRÉV</span><span class="t">Prévision par séries temporelles</span><span class="s">ARIMA, GARCH, LSTM, modèles de fondation, évaluation honnête</span></a><a class="node" href="projet-risque.html"><span class="code">RISQUE</span><span class="t">Mesure et analyse du risque</span><span class="s">Volatilité, VaR, corrélations, régimes de marché, stress tests</span></a><a class="node" href="projet-ptf.html"><span class="code">PTF</span><span class="t">Portefeuille et backtest</span><span class="s">Équipondéré, Markowitz, parité de risque, HRP, backtest sans biais</span></a><a class="node" href="projet-analyste.html"><span class="code">ANALYSTE</span><span class="t">Agent analyste</span><span class="s">Note sur une société et synthèse de marché quotidienne, sources citées</span></a><a class="node" href="projet-esg.html"><span class="code">ESG</span><span class="t">Rapports de durabilité et greenwashing</span><span class="s">Indicateurs CSRD, trajectoires, signaux de greenwashing</span></a><a class="node" href="projet-groupe.html"><span class="code">GROUPE</span><span class="t">Structure des groupes cotés</span><span class="s">Maison mère, filiales, participations, actionnaires, en graphe</span></a></div></div>
+  <div class="flow"><div></div><div>appelés par la plateforme et ses agents</div></div>
+  <div class="layer"><div class="layer-name">Plateforme</div><div class="layer-items"><a class="node" href="projet-app.html"><span class="code">APP</span><span class="t">Plateforme</span><span class="s">L'application des analystes et des gérants, construite au fil des vagues</span></a></div></div></div>
+    </section>
+
+    <section class="block">
+      <h2>Ordre de réalisation</h2>
+      <p>Les projets sont réalisés par vagues. Un projet d'une vague ne dépend que des vagues précédentes. À l'intérieur d'une vague, les projets avancent en même temps, avec des données d'exemple en attendant les livrables des autres. La plateforme APP est un projet « fil rouge » : elle se construit au fil des vagues et intègre chaque projet dès qu'il est prêt, si bien qu'elle fonctionne et peut être montrée à la fin de chaque vague.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Vague</th><th>Obligatoires</th><th>Au choix</th><th>Logique</th></tr></thead>
+          <tbody id="vaguetable"><tr><td><b>1. Fondations</b></td><td><a class="pcode" href="projet-marche.html">MARCHÉ</a>, <a class="pcode" href="projet-ref.html">RÉF</a>, <a class="pcode" href="projet-docs.html">DOCS</a>, <a class="pcode" href="projet-app.html">APP</a> (V0)</td><td>—</td><td>Collecter les données de marché, le référentiel et les documents, et poser la maquette de la plateforme : ces projets ne dépendent de personne.</td></tr><tr><td><b>2. Services</b></td><td><a class="pcode" href="projet-rag.html">RAG</a>, <a class="pcode" href="projet-valo.html">VALO</a>, <a class="pcode" href="projet-prev.html">PRÉV</a>, <a class="pcode" href="projet-risque.html">RISQUE</a>, <a class="pcode" href="projet-app.html">APP</a> (V1)</td><td><a class="pcode" href="projet-amf.html">SIGNAUX-AMF</a>, <a class="pcode" href="projet-news.html">NEWS</a></td><td>Interroger les documents, valoriser, prévoir et mesurer le risque, à partir des données de la vague 1.</td></tr><tr><td><b>3. Combinaison</b></td><td><a class="pcode" href="projet-ptf.html">PTF</a>, <a class="pcode" href="projet-app.html">APP</a> (V2)</td><td><a class="pcode" href="projet-analyste.html">ANALYSTE</a>, <a class="pcode" href="projet-esg.html">ESG</a>, <a class="pcode" href="projet-groupe.html">GROUPE</a>, <a class="pcode" href="projet-sources.html">SOURCES</a></td><td>Construire des portefeuilles, rédiger des analyses, ajouter l'ESG et la structure des groupes, en combinant les services de la vague 2.</td></tr><tr><td><b>4. Évolutions</b></td><td>—</td><td>Versions 2 des projets existants</td><td>Reprendre un projet terminé et l'améliorer (nouvelles sources, nouveaux usages, meilleurs modèles).</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Les projets</h2>
+      <p>Chaque groupe choisit un projet. Les <b>9 projets obligatoires</b> doivent tous être pris, car les autres en dépendent. Les groupes restants choisissent librement parmi les <b>6 projets au choix</b>, ou parmi les versions 2 des projets existants.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Projet</th><th>Contenu</th><th>Vague</th><th>Difficulté</th><th>Groupes</th><th>Statut</th></tr></thead>
+          <tbody id="ptable">
+  <tr>
+    <td><a class="pcode" href="projet-marche.html">MARCHÉ</a><br>Données de marché</td>
+    <td>Prix quotidiens des actions, indices, ETF, devises et taux</td>
+    <td>Vague 1</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 2 sur 5"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span> 2/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-ref.html">RÉF</a><br>Référentiel et qualité</td>
+    <td>Identifiants, opérations sur titres, compositions des indices et des ETF</td>
+    <td>Vague 1</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-docs.html">DOCS</a><br>Documents réglementés</td>
+    <td>Rapports annuels ESEF et communiqués de résultats</td>
+    <td>Vague 1</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-rag.html">RAG</a><br>RAG sur les rapports annuels</td>
+    <td>Questions en langage naturel sur les rapports, réponses citées</td>
+    <td>Vague 2</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-valo.html">VALO</a><br>Ratios et valorisation</td>
+    <td>Rentabilité, solidité, multiples, score de qualité financière</td>
+    <td>Vague 2</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-prev.html">PRÉV</a><br>Prévision par séries temporelles</td>
+    <td>ARIMA, GARCH, LSTM, modèles de fondation, évaluation honnête</td>
+    <td>Vague 2</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-risque.html">RISQUE</a><br>Mesure et analyse du risque</td>
+    <td>Volatilité, VaR, corrélations, régimes de marché, stress tests</td>
+    <td>Vague 2</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-ptf.html">PTF</a><br>Portefeuille et backtest</td>
+    <td>Équipondéré, Markowitz, parité de risque, HRP, backtest sans biais</td>
+    <td>Vague 3</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</td>
+    <td>1</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-app.html">APP</a><br>Plateforme</td>
+    <td>L'application des analystes et des gérants, construite au fil des vagues</td>
+    <td>Vagues 1 à 3 (fil rouge)</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</td>
+    <td>1 (5 à 6 étudiants)</td>
+    <td><span class="pill obligatoire">Obligatoire</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-amf.html">SIGNAUX-AMF</a><br>Signaux réglementaires de l'AMF</td>
+    <td>Dirigeants, franchissements de seuils, positions courtes</td>
+    <td>Vague 2</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill choix">Au choix</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-news.html">NEWS</a><br>Actualités, sentiment et événements</td>
+    <td>Sentiment par société, types d'événements, synthèses</td>
+    <td>Vague 2</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> 3/5</td>
+    <td>1</td>
+    <td><span class="pill choix">Au choix</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-analyste.html">ANALYSTE</a><br>Agent analyste</td>
+    <td>Note sur une société et synthèse de marché quotidienne, sources citées</td>
+    <td>Vague 3</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</td>
+    <td>1</td>
+    <td><span class="pill choix">Au choix</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-esg.html">ESG</a><br>Rapports de durabilité et greenwashing</td>
+    <td>Indicateurs CSRD, trajectoires, signaux de greenwashing</td>
+    <td>Vague 3</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</td>
+    <td>1</td>
+    <td><span class="pill choix">Au choix</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-groupe.html">GROUPE</a><br>Structure des groupes cotés</td>
+    <td>Maison mère, filiales, participations, actionnaires, en graphe</td>
+    <td>Vague 3</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</td>
+    <td>1</td>
+    <td><span class="pill choix">Au choix</span></td>
+  </tr>
+  <tr>
+    <td><a class="pcode" href="projet-sources.html">SOURCES</a><br>Ajout automatique de sources</td>
+    <td>Pages « investisseurs », émetteurs d'ETF, régulateurs européens</td>
+    <td>Vague 3</td>
+    <td class="num"><span class="diff" role="img" aria-label="Difficulté 5 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 5/5</td>
+    <td>1</td>
+    <td><span class="pill choix">Au choix</span></td>
+  </tr></tbody>
+        </table>
+      </div>
+      <p class="label">Difficulté : 1 accessible dès le premier jour · 3 demande de l'autonomie · 5 niveau expert</p>
+    </section>
+
+    <section class="block">
+      <h2>Qui attend qui ?</h2>
+      <p>On distingue deux types de liens :</p>
+      <ul class="clean">
+        <li><b>Indispensable</b> : le projet ne peut pas fonctionner pour de vrai sans l'autre. Un projet obligatoire ne dépend de façon indispensable que d'autres projets obligatoires.</li>
+        <li><b>Amélioré par (si un groupe prend ce projet)</b> : le projet fonctionne sans l'autre, mais il est meilleur avec. Si personne n'a pris le projet au choix, rien n'est bloqué.</li>
+      </ul>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Projet</th><th>Démarre avec</th><th>Indispensable pour s'intégrer</th><th>Amélioré par (si un groupe prend ce projet)</th></tr></thead>
+          <tbody id="deptable"><tr><td><a class="pcode" href="projet-marche.html">MARCHÉ</a></td><td>Les API testées (BCE, yfinance, CoinGecko)</td><td>Rien</td><td>RÉF (opérations sur titres pour l'ajustement), NEWS (explication des mouvements forts)</td></tr><tr><td><a class="pcode" href="projet-ref.html">RÉF</a></td><td>Les listes publiques (GLEIF, Euronext, émetteurs d'ETF)</td><td>Rien</td><td>MARCHÉ et DOCS (contrôles croisés)</td></tr><tr><td><a class="pcode" href="projet-docs.html">DOCS</a></td><td>L'API de filings.xbrl.org (testée)</td><td>Rien</td><td>RÉF (rattachement des documents), SOURCES (pages « investisseurs »)</td></tr><tr><td><a class="pcode" href="projet-rag.html">RAG</a></td><td>Une dizaine de rapports annuels téléchargés</td><td>DOCS (corpus)</td><td>RÉF (métadonnées des émetteurs)</td></tr><tr><td><a class="pcode" href="projet-valo.html">VALO</a></td><td>Les chiffres ESEF d'une dizaine de sociétés et leurs cours</td><td>DOCS (chiffres), MARCHÉ (cours), RÉF (indices sectoriels)</td><td>RAG (éléments exceptionnels cités dans les rapports)</td></tr><tr><td><a class="pcode" href="projet-prev.html">PRÉV</a></td><td>Les séries de prix de MARCHÉ (ou un historique téléchargé)</td><td>MARCHÉ</td><td>NEWS (le sentiment améliore-t-il les prévisions ?)</td></tr><tr><td><a class="pcode" href="projet-risque.html">RISQUE</a></td><td>Les séries de prix de MARCHÉ</td><td>MARCHÉ</td><td>PRÉV (prévisions de volatilité), NEWS et SIGNAUX-AMF (explication des alertes)</td></tr><tr><td><a class="pcode" href="projet-ptf.html">PTF</a></td><td>Les prix, les compositions d'indices et les mesures de risque</td><td>MARCHÉ, RÉF, RISQUE</td><td>PRÉV (apport des prévisions), ESG (exclusions), VALO (filtres)</td></tr><tr><td><a class="pcode" href="projet-app.html">APP</a></td><td>Une maquette et des données simulées</td><td>Les projets de chaque vague, au fur et à mesure</td><td>Tous les projets au choix</td></tr><tr><td><a class="pcode" href="projet-amf.html">SIGNAUX-AMF</a></td><td>Les données ouvertes de l'AMF sur les positions courtes</td><td>RÉF (rattachement aux émetteurs)</td><td>MARCHÉ (contexte de cours), NEWS (contexte d'actualité)</td></tr><tr><td><a class="pcode" href="projet-news.html">NEWS</a></td><td>Des flux RSS et des jeux de données publics de sentiment financier</td><td>RÉF (rattachement aux sociétés)</td><td>DOCS (communiqués), MARCHÉ (rapprochement avec les cours)</td></tr><tr><td><a class="pcode" href="projet-analyste.html">ANALYSTE</a></td><td>Les modèles de documents définis en semaine 1 et des outils simulés</td><td>DOCS, RAG, VALO, PRÉV, RISQUE</td><td>SIGNAUX-AMF, NEWS, ESG, GROUPE</td></tr><tr><td><a class="pcode" href="projet-esg.html">ESG</a></td><td>Quelques rapports de durabilité téléchargés</td><td>DOCS, RAG</td><td>NEWS (controverses)</td></tr><tr><td><a class="pcode" href="projet-groupe.html">GROUPE</a></td><td>Les données GLEIF et les rapports de 10 groupes</td><td>DOCS, RÉF</td><td>SIGNAUX-AMF (franchissements de seuils)</td></tr><tr><td><a class="pcode" href="projet-sources.html">SOURCES</a></td><td>Le format des fiches de configuration</td><td>DOCS, RÉF</td><td>—</td></tr></tbody>
+        </table>
+      </div>
+      <p><b>Qui fait le travail d'intégration ?</b> Celui qui produit la donnée la met à disposition, celui qui l'utilise l'intègre. Par exemple, PRÉV publie ses prévisions de volatilité dans une table commune et via son API, au format fixé en semaine 1. RISQUE lit ces prévisions, les utilise dans ses calculs et mesure ce qu'elles apportent. Les responsables intégration des deux groupes vérifient que c'est fait au point d'intégration hebdomadaire.</p>
+    </section>
+
+    <section class="block">
+      <h2>Les interfaces communes, fixées en semaine 1</h2>
+      <p>Toutes les équipes respectent les mêmes formats. Les clés communes sont l'<b>ISIN</b> pour les titres et le <b>LEI</b> pour les sociétés, reliés par le référentiel (RÉF). Une équipe peut changer ce qu'elle veut à l'intérieur de son projet, tant que ces interfaces ne changent pas.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Données : PostgreSQL commun</h3>
+          <pre class="code">emetteurs       lei, siren, nom, secteur
+titres          isin, lei, ticker, marche, devise, type
+prix            isin, date, ouverture, haut, bas,
+                cloture, cloture_ajustee, volume, source
+operations_titres  isin, date, type, ratio, montant
+compositions    indice_ou_etf, isin, date_debut, date_fin, poids
+documents       id, lei, type, periode, langue, url
+faits_financiers  lei, periode, indicateur, valeur, devise
+passages        document_id, section, page, texte, embedding
+ratios, previsions, risques, portefeuilles
+declarations_amf, actualites, indicateurs_esg, liens_groupe</pre>
+        </div>
+        <div class="panel">
+          <h3>Traitements : API FastAPI + MCP</h3>
+          <pre class="code">GET  /cours/{isin}                 MARCHÉ
+GET  /referentiel/{isin ou lei}    RÉF
+GET  /documents/{lei}              DOCS
+POST /rag                          RAG       question → réponse citée
+GET  /valorisation/{lei}           VALO
+POST /prevision                    PRÉV      série → prévision + fourchette
+GET  /risque/{isin ou portefeuille} RISQUE
+POST /portefeuille                 PTF       construction + backtest
+POST /note                         ANALYSTE  note ou synthèse</pre>
+          <p>Chaque API est décrite au format OpenAPI. Une couche <b>FastMCP</b> la transforme en outils MCP, utilisables par les agents de la plateforme et depuis un chatbot.</p>
+        </div>
+      </div>
+      <h3>Les outils MCP de chaque projet</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Projet</th><th>Outils MCP exposés</th></tr></thead>
+          <tbody id="mcptable"><tr><td><a class="pcode" href="projet-marche.html">MARCHÉ</a></td><td class="mono">cours, rendements, taux_sans_risque, convertir_devise</td></tr><tr><td><a class="pcode" href="projet-ref.html">RÉF</a></td><td class="mono">referentiel_emetteurs, operations_sur_titres, composition_indice, composition_etf</td></tr><tr><td><a class="pcode" href="projet-docs.html">DOCS</a></td><td class="mono">documents, faits_financiers, derniers_communiques</td></tr><tr><td><a class="pcode" href="projet-rag.html">RAG</a></td><td class="mono">rechercher_rapports, extraire_section, comparer_emetteurs</td></tr><tr><td><a class="pcode" href="projet-valo.html">VALO</a></td><td class="mono">ratios, multiples, historique_multiples, score_qualite</td></tr><tr><td><a class="pcode" href="projet-prev.html">PRÉV</a></td><td class="mono">prevision, prevision_volatilite, performance_modeles</td></tr><tr><td><a class="pcode" href="projet-risque.html">RISQUE</a></td><td class="mono">risque, var, correlations, regime_marche, stress_test</td></tr><tr><td><a class="pcode" href="projet-ptf.html">PTF</a></td><td class="mono">construire_portefeuille, backtest, rapport_portefeuille</td></tr><tr><td><a class="pcode" href="projet-app.html">APP</a></td><td class="mono">liste_suivi, alertes, fiche</td></tr><tr><td><a class="pcode" href="projet-amf.html">SIGNAUX-AMF</a></td><td class="mono">transactions_dirigeants, franchissements, positions_courtes, alertes_reglementaires</td></tr><tr><td><a class="pcode" href="projet-news.html">NEWS</a></td><td class="mono">actualites, sentiment, evenements</td></tr><tr><td><a class="pcode" href="projet-analyste.html">ANALYSTE</a></td><td class="mono">rediger_note, synthese_marche, questionner_document</td></tr><tr><td><a class="pcode" href="projet-esg.html">ESG</a></td><td class="mono">indicateurs_esg, trajectoire, signaux_greenwashing, score_esg</td></tr><tr><td><a class="pcode" href="projet-groupe.html">GROUPE</a></td><td class="mono">groupe, actionnaires, liens_entre_emetteurs</td></tr><tr><td><a class="pcode" href="projet-sources.html">SOURCES</a></td><td class="mono">ajouter_source</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Technologies</h2>
+      <div class="grid3">
+        <div class="panel">
+          <h3>Socle commun</h3>
+          <ul class="clean">
+            <li>Python, PostgreSQL + pgvector (pgAdmin pour l'interface)</li>
+            <li>Base hébergée commune (Supabase ou Neon, offres gratuites)</li>
+            <li>FastAPI pour les API, FastMCP pour la couche MCP</li>
+            <li>Git, un dépôt par équipe</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Séries temporelles et finance</h3>
+          <ul class="clean">
+            <li>statsmodels (ARIMA), arch (GARCH)</li>
+            <li>PyTorch (LSTM, GRU, Temporal Fusion Transformer)</li>
+            <li>Chronos, TimesFM, Moirai (modèles de fondation)</li>
+            <li>PyPortfolioOpt, QuantStats</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Data, ML et IA générative</h3>
+          <ul class="clean">
+            <li>pandas, SQL, Plotly, Streamlit</li>
+            <li>scikit-learn, XGBoost / LightGBM, SHAP</li>
+            <li>FinBERT, CamemBERT, ClimateBERT</li>
+            <li>LLM au choix, RAGAS pour évaluer le RAG</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Choisir son framework d'agents</h2>
+      <p>Chaque projet a une composante agentique, mais le framework se choisit selon le besoin, pas pour l'utiliser à tout prix. Grâce aux interfaces communes (base de données, API et MCP), le choix d'une équipe ne gêne jamais les autres.</p>
+      <div class="table-scroll"><table><thead><tr><th>Framework</th><th>Ce qu'il apporte</th><th>Projets où il est utile</th></tr></thead><tbody>
+        <tr><td><b>LangChain / LangGraph</b></td><td>LangChain fournit les briques (modèles, outils, documents). LangGraph orchestre des agents en plusieurs étapes, avec boucles, état et validation humaine.</td><td>RAG (agent analyste documentaire), ANALYSTE (comité d'investissement simulé), SOURCES</td></tr>
+        <tr><td><b>Pydantic AI</b></td><td>Framework d'agents complet : sorties typées et validées, outils, MCP, sous-agents, graphes, évaluation (Pydantic Evals), traçage.</td><td>DOCS et SIGNAUX-AMF (extraction typée), VALO, RISQUE, PTF</td></tr>
+        <tr><td><b>Hermes Agent</b></td><td>Agent autonome open source (Nous Research) qui garde une mémoire, crée ses propres compétences à partir de l'expérience, lance des tâches planifiées et répond sur des messageries.</td><td>SOURCES (chaque site appris devient une compétence), APP (veille quotidienne)</td></tr>
+        <tr><td><b>DeepSeek Harness</b></td><td>Environnement d'agents open source (application de bureau ou web, en préversion), extensible par des plugins JavaScript, avec tâches planifiées, sous-agents et traitement de documents.</td><td>ANALYSTE (production des notes), SOURCES</td></tr>
+        <tr><td><b>DSPy</b></td><td>Optimise automatiquement les prompts à partir d'exemples et d'une métrique, au lieu de les écrire à la main.</td><td>RAG, NEWS (classification des événements), ESG, ANALYSTE</td></tr>
+        <tr><td><b>CrewAI</b></td><td>Équipes d'agents définies par rôles, simple à prendre en main.</td><td>ANALYSTE (rédacteur, vérificateur, contradicteur)</td></tr>
+        <tr><td><b>Sans framework</b></td><td>Python simple : plus lisible, sans dépendance. Souvent le meilleur choix pour la collecte, le ML et l'application web.</td><td>MARCHÉ, RÉF, PRÉV (modèles), PTF (optimisation), APP</td></tr>
+      </tbody></table></div>
+      <p><b>La règle :</b> chaque fiche projet conseille un cadre. L'équipe peut en choisir un autre, ou n'en prendre aucun, à condition d'écrire une fiche de décision d'architecture d'une demi-page : pourquoi ce choix, quelles alternatives, quels inconvénients. Les modèles DeepSeek, eux, sont des LLM utilisables dans n'importe lequel de ces cadres.</p>
+      <p><b>Ce qu'on attend de vous :</b> savoir dire quand un framework d'agents est utile, et quand il ne l'est pas. En entretien, c'est plus parlant que « j'ai utilisé X ».</p>
+    </section>
+
+    <section class="block">
+      <h2>Quatre briques dans chaque projet</h2>
+      <div class="tri4">
+        <div class="panel"><span class="label">Data</span><p>Collecte, modélisation des tables, nettoyage et qualité, exploration et visualisation.</p></div>
+        <div class="panel"><span class="label">Machine learning</span><p>Séries temporelles, classification, clustering, avec un protocole d'évaluation chiffré.</p></div>
+        <div class="panel"><span class="label">IA générative</span><p>RAG, extraction, rédaction et explication par un LLM.</p></div>
+        <div class="panel"><span class="label">IA agentique (obligatoire)</span><p>Un agent qui poursuit un objectif et choisit lui-même ses actions.</p></div>
+      </div>
+      <p>En IA générative, on fait un appel au modèle : un texte entre, un texte sort. En IA agentique, on donne <b>un objectif</b> à un LLM et il <b>choisit lui-même ses actions</b> (appeler un outil, observer le résultat, recommencer) jusqu'à l'atteindre. Le chemin n'est pas programmé à l'avance.</p>
+      <pre class="code">Gérant : « Pourquoi la volatilité de mon portefeuille a-t-elle augmenté
+           cette semaine, et qu'est-ce qui l'explique ? »
+
+Agent → risque(portefeuille)            volatilité passée de 12 % à 19 %   (RISQUE)
+Agent → contributions_risque()          60 % de la hausse : 2 titres
+Agent → cours(titre 1, titre 2)         −14 % et −9 % mardi                (MARCHÉ)
+Agent → actualites(titre 1)             avertissement sur les résultats    (NEWS)
+Agent → rechercher_rapports(titre 1)    risque déjà cité dans le rapport   (RAG)
+Agent → regime_marche()                 passage en régime « tendu »        (RISQUE)
+Agent → prevision_volatilite(ptf)       volatilité attendue en baisse,
+                                        fourchette large                   (PRÉV)
+Agent → synthèse avec sources, sans recommandation d'achat ou de vente</pre>
+      <p>Si aucune actualité n'avait expliqué la baisse, l'agent aurait cherché du côté des déclarations à l'AMF ou d'un mouvement de tout le secteur : il adapte son chemin à ce qu'il trouve.</p>
+    </section>
+
+    <section class="block">
+      <h2>Méthode de travail</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Développer avec une IA de code</h3>
+          <p>Vous utilisez l'IA de code de votre choix (Claude Code, Codex, Cursor…). Elle écrit une grande partie du code, mais c'est votre équipe qui la guide, comprend ce qu'elle produit et teste.</p>
+          <ul class="clean">
+            <li><b>Spécifications d'abord</b> : un fichier <code>CLAUDE.md</code> ou <code>AGENTS.md</code> décrit le besoin, les formats et les critères de réussite.</li>
+            <li><b>Tests</b> : vous définissez les cas de test, même si l'IA les code.</li>
+            <li><b>Git</b> : petits commits fréquents et lisibles.</li>
+            <li><b>Journal de bord</b> : prompts clés, erreurs de l'IA repérées, décisions prises.</li>
+            <li><b>Soutenance</b> : un membre de l'équipe tiré au sort explique un extrait de code tiré au sort.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Suivi de projet</h3>
+          <ul class="clean">
+            <li><b>Jira</b> (gratuit jusqu'à 10 utilisateurs) : un site par équipe, l'enseignant est membre de chacun.</li>
+            <li><b>Point d'intégration hebdomadaire</b> de 15 minutes, avec un responsable intégration par équipe.</li>
+            <li><b>Rapport hebdomadaire</b>, toujours avec le même modèle :</li>
+          </ul>
+          <pre class="code">1. Fait (tickets Jira terminés)
+2. En cours
+3. Blocages
+4. Dépendances : ce qu'on attend, ce qu'on doit livrer
+5. Objectifs de la semaine suivante
+6. Usage de l'IA : ce qui a marché, erreurs repérées</pre>
+          <p>Le premier jet du rapport peut être produit par un agent à partir de Jira et de Git, puis relu par l'équipe.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Calendrier type</h2>
+      <div class="steps">
+        <div class="step"><b>Semaine 1 : cadrage commun</b><span>Choix des projets, tables communes, contrats d'API, charte de rédaction neutre, liste des titres suivis (SBF 120, indices, ETF, devises, taux). Données d'exemple distribuées.</span></div>
+        <div class="step"><b>Séance 2 : échange sur le domaine</b><span>Fiche de synthèse du domaine rendue (préambule), petit oral en début de séance.</span></div>
+        <div class="step"><b>Vague 1 : fondations</b><span>Les projets qui partent des sources publiques, et la maquette de la plateforme.</span></div>
+        <div class="step"><b>Vague 2 : services</b><span>Les projets qui utilisent les données de la vague 1. La plateforme intègre leurs résultats.</span></div>
+        <div class="step"><b>Vague 3 : combinaison</b><span>Les projets qui combinent plusieurs services. La plateforme devient complète.</span></div>
+        <div class="step"><b>Démonstration à la fin de chaque vague</b><span>La plateforme, dans son état du moment, présentée de bout en bout.</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Livrables communs à tous les projets</h2>
+      <div class="tags">
+        <span class="tag">Code sur Git + README</span><span class="tag">Fiche de décision d'architecture</span><span class="tag">API documentée (OpenAPI) + outils MCP</span><span class="tag">Tests</span><span class="tag">Journal de bord IA</span><span class="tag">Rapports hebdomadaires</span><span class="tag">Démonstration</span><span class="tag">Soutenance</span>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Garde-fous</h2>
+      <div class="note">
+        <p><b>Pas de conseil en investissement</b> : prévisions et analyses pour des professionnels, avec leur incertitude, et une charte de rédaction neutre.</p>
+        <p><b>Biais des backtests</b> : univers « à date », décisions prises uniquement avec l'information disponible, frais inclus, test de surapprentissage.</p>
+        <p><b>Licences des données</b> : yfinance est réservée à un usage personnel et de recherche. Les cours gratuits sont souvent différés.</p>
+        <p><b>Données personnelles</b> : les noms des dirigeants publiés par l'AMF restent des données personnelles. On les affiche, on ne profile jamais les personnes.</p>
+        <p><b>Droits d'auteur</b> : pour les articles de presse, on stocke le titre, le lien et un court extrait, jamais le texte complet.</p>
+        <p><b>Injection de prompt</b> : le contenu des documents et des pages web collectés est une donnée, jamais une instruction pour un agent.</p>
+        <p><b>Secrets</b> : les clés d'API ne vont jamais dans Git.</p>
+      </div>
+    </section>
+  </div>
+
+  
+</main>
+<footer>
+  <div class="wrap">Clinique de l'IA · aivancity · MSc Artificial Intelligence for Business et MSc Intelligences Artificielles Génératives et Agentiques · 2026-2027</div>
+</footer>
+</body>
+</html>

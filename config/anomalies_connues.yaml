@@ -1,0 +1,36 @@
+# Causes documentées dans le cadrage du 23/11/2026.
+# Clé datée : "CODE|AAAA-MM-JJ" pour un événement précis.
+# Clé simple : "CODE" pour un historique structurellement court.
+# Ce fichier ne corrige rien : il annote le bilan.
+
+"ABVX.PA|2025-07-23":
+  cause: "Abivax +510 % : résultats d'un essai clinique (événement réel documenté dans le cadrage)."
+  classement: "événement réel"
+
+"VIV.PA|2024-12-09":
+  cause: "Vivendi -78 % : scission en quatre sociétés (événement réel documenté dans le cadrage)."
+  classement: "événement réel"
+
+"ATO.PA|2024-11-12":
+  cause: "Atos : regroupement d'actions mal reporté par Yahoo (48,53 EUR -> 4 187 EUR, cadrage)."
+  classement: "erreur de source"
+
+"STLAP.PA|2026-11-27":
+  cause: "Cours confirmé par la page officielle Euronext le 27/11/2026 (3,58 EUR) : le 3,13 EUR du cadrage n'est pas une erreur de source."
+  classement: "cours confirmé"
+
+"URW.PA":
+  cause: "Historique Yahoo disponible seulement depuis avril 2023 (cadrage)."
+  classement: "historique court"
+
+"^SBF120":
+  cause: "Un seul jour d'historique chez Yahoo (cadrage) : indice à compléter par une autre source."
+  classement: "historique court"
+
+"EXENS.PA":
+  cause: "Exosens : entrée en Bourse en 2024 (cadrage)."
+  classement: "historique court"
+
+"PLX.PA":
+  cause: "Pluxee : entrée en Bourse en 2024 (cadrage)."
+  classement: "historique court"

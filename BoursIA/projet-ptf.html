@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projet PTF · Portefeuille et backtest | BoursIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Projets"><a href="index.html" data-id="accueil">Accueil</a><a href="preambule.html" data-id="preambule">Préambule</a><a href="projet-marche.html" data-id="marche">MARCHÉ</a><a href="projet-ref.html" data-id="ref">RÉF</a><a href="projet-docs.html" data-id="docs">DOCS</a><a href="projet-rag.html" data-id="rag">RAG</a><a href="projet-valo.html" data-id="valo">VALO</a><a href="projet-prev.html" data-id="prev">PRÉV</a><a href="projet-risque.html" data-id="risque">RISQUE</a><a href="projet-ptf.html" data-id="ptf" aria-current="page">PTF</a><a href="projet-app.html" data-id="app">APP</a><a href="projet-amf.html" data-id="amf">SIGNAUX-AMF</a><a href="projet-news.html" data-id="news">NEWS</a><a href="projet-analyste.html" data-id="analyste">ANALYSTE</a><a href="projet-esg.html" data-id="esg">ESG</a><a href="projet-groupe.html" data-id="groupe">GROUPE</a><a href="projet-sources.html" data-id="sources">SOURCES</a><a href="glossaire.html" data-id="glossaire">Glossaire</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="view">
+    <section class="p-head">
+      <span class="p-code">Projet PTF</span>
+      <h1>Portefeuille et backtest</h1>
+      <p class="lead" style="font-size:1.15rem;color:var(--muted)">Construire un portefeuille, c'est choisir des poids. Ce projet compare plusieurs méthodes et les simule sur l'historique, en évitant les biais qui rendent la plupart des backtests trop beaux.</p>
+      <div class="p-meta">
+        <div><span class="label">Difficulté</span><span class="v"><span class="diff" role="img" aria-label="Difficulté 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span> 4/5</span></div>
+        <div><span class="label">Groupes</span><span class="v">1</span></div>
+        <div><span class="label">Vague</span><span class="v">Vague 3</span></div>
+        <div><span class="label">Statut</span><span class="v"><span class="pill obligatoire">Obligatoire</span></span></div>
+        <div><span class="label">Profil</span><span class="v">AIB dominant</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Objectif</h2>
+      <p>Construire des portefeuilles avec différentes méthodes et contraintes, les simuler correctement sur l'historique, et comparer leurs résultats et leurs risques.</p>
+    </section>
+    
+
+    <section class="block">
+      <h2>Périmètre</h2>
+      <div class="grid2">
+        <div class="panel"><h3>Obligatoire</h3><ul class="clean"><li><b>Équipondéré</b> (1/N) : la référence, réputée très difficile à battre.</li><li><b>Markowitz</b> : variance minimale et ratio de Sharpe maximal.</li><li><b>Parité de risque</b> : chaque titre contribue autant au risque total.</li><li><b>HRP</b> (Hierarchical Risk Parity) : regroupe les titres qui se ressemblent avant de répartir le risque.</li><li><b>Contraintes réalistes</b> : poids maximal par titre ou par secteur, exclusions, fréquence de rééquilibrage, frais de transaction.</li><li><b>Backtest correct</b> : univers « à date » (historique de RÉF), décisions prises uniquement avec l'information disponible, comparaison à un indice de référence, test de surapprentissage.</li><li>Mesures : performance, volatilité, ratio de Sharpe, perte maximale, rotation.</li></ul></div>
+        <div class="panel"><h3>En option</h3><ul class="clean"><li>Utilisation des prévisions de PRÉV, pour mesurer si elles améliorent vraiment le portefeuille.</li><li>Contraintes ESG (exclusions, score minimal).</li></ul></div>
+      </div>
+    </section>
+
+    
+
+    <section class="block">
+      <h2>Data, ML, IA générative, IA agentique</h2>
+      <div class="tri4">
+        <div class="panel"><span class="label">Data</span><p>Positions, transactions, valorisation quotidienne, frais, indices de référence, tableau de bord de portefeuille.</p></div>
+        <div class="panel"><span class="label">Machine learning</span><p>Estimation robuste des corrélations (shrinkage), clustering pour HRP, mesure de l'apport réel des prévisions.</p></div>
+        <div class="panel"><span class="label">IA générative</span><p>Rapport de portefeuille clair : ce qui a contribué à la performance et au risque, et pourquoi.</p></div>
+        <div class="panel"><span class="label">IA agentique (obligatoire)</span><p>Agent assistant du gérant : on lui demande en langage naturel « un portefeuille SBF 120 à faible volatilité, 5 % maximum par titre, hors secteur de l'armement ». Il construit le portefeuille avec plusieurs méthodes, lance les backtests, compare, explique les différences, et ne promet jamais de performance future.</p></div>
+      </div>
+      <p><b>Frameworks conseillés :</b> Pydantic AI · sans framework pour l'optimisation. Le groupe peut choisir un autre framework ou proposer d'autres méthodes, à condition de les justifier dans une fiche de décision d'architecture et de les comparer aux méthodes de référence.</p>
+    </section>
+
+    <section class="block">
+      <h2>Interfaces avec les autres projets</h2>
+      <div class="iface">
+        <div class="panel"><span class="label">Lit</span><span class="mono">prix, compositions, risques, previsions</span></div>
+        <div class="panel"><span class="label">Écrit</span><span class="mono">portefeuilles, backtests</span></div>
+        <div class="panel"><span class="label">API</span><span class="mono">POST /portefeuille</span></div>
+        <div class="panel"><span class="label">Outils MCP exposés</span><span class="mono">construire_portefeuille, backtest, rapport_portefeuille</span></div>
+        <div class="panel"><span class="label">Outils MCP utilisés</span><span class="mono">cours (MARCHÉ), composition_indice (RÉF), risque et correlations (RISQUE), prevision (PRÉV)</span></div>
+      </div>
+      <p><b>Ce qu'il livre aux autres projets :</b> APP propose la construction et la simulation de portefeuilles, ANALYSTE les rapports.</p>
+    </section>
+
+    <section class="block">
+      <h2>Démarrer sans attendre les autres</h2>
+      <p><b>Démarre avec :</b> Les prix, les compositions d'indices et les mesures de risque. <b>Indispensable pour s'intégrer :</b> MARCHÉ, RÉF, RISQUE. <b>Amélioré par (si un groupe prend ce projet) :</b> PRÉV (apport des prévisions), ESG (exclusions), VALO (filtres).</p>
+      <p>Démarre en vague 3, avec les vraies données des vagues précédentes.</p>
+    </section>
+
+    <section class="block">
+      <h2>Points de vigilance</h2>
+      <div class="note"><p>« Les performances passées ne préjugent pas des performances futures » sur chaque résultat.</p><p>Des simulations pour des professionnels, jamais un portefeuille conseillé à un particulier.</p><p>Un backtest trop beau est souvent un backtest optimisé par hasard.</p></div>
+    </section>
+
+    <section class="block">
+      <h2>Livrables</h2>
+      <div class="tags">
+        <span class="tag">Code sur Git + README</span><span class="tag">Fiche de décision d'architecture</span><span class="tag">API (OpenAPI) + outils MCP</span><span class="tag">Tests</span><span class="tag">Journal de bord IA</span><span class="tag">Rapports hebdomadaires</span><span class="tag">Démonstration</span>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Valoriser ce projet en entretien</h2>
+      <p><b>En une phrase :</b> « J'ai comparé plusieurs méthodes de construction de portefeuille (Markowitz, parité de risque, HRP) avec des backtests sans biais du survivant ni information future. »</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Si vous postulez chez…</th><th>Mettez en avant</th></tr></thead>
+          <tbody><tr><td>Une société de gestion ou un assureur</td><td>Construction de portefeuille et contrôle des biais</td></tr><tr><td>Une banque d'investissement</td><td>Rigueur des backtests</td></tr><tr><td>Une fintech ou un acteur des cryptoactifs</td><td>Gestion pilotée et optimisation sous contraintes</td></tr><tr><td>Un régulateur, un fournisseur de données ou une agence de notation</td><td>Méthodologie reproductible et documentée</td></tr></tbody>
+        </table>
+      </div>
+      <p><b>Question à préparer :</b> « Pourquoi le portefeuille équipondéré est-il si difficile à battre ? »</p>
+    </section>
+
+    <div class="cv">
+      <span class="label">À mettre sur votre CV</span>
+      <q>Construction et backtest de portefeuilles (Markowitz, parité de risque, HRP) sans biais du survivant, avec agent assistant du gérant.</q>
+    </div>
+
+    <nav class="pager" aria-label="Projet précédent ou suivant">
+      <a href="projet-risque.html">← RISQUE · Mesure et analyse du risque</a>
+      <a href="projet-app.html">APP · Plateforme →</a>
+    </nav></div>
+</main>
+<footer>
+  <div class="wrap">Clinique de l'IA · aivancity · MSc Artificial Intelligence for Business et MSc Intelligences Artificielles Génératives et Agentiques · 2026-2027</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,606 @@
+{
+ "source": "https://live.euronext.com/fr/product/indices/FR0003999481-XPAR",
+ "date": "2026-11-27",
+ "rows": [
+  {
+   "nom": "ABIVAX",
+   "isin": "FR0012333284",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ACCOR",
+   "isin": "FR0000120404",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ADP",
+   "isin": "FR0010340141",
+   "place": "XPAR"
+  },
+  {
+   "nom": "AIR FRANCE -KLM",
+   "isin": "FR001400J770",
+   "place": "XPAR"
+  },
+  {
+   "nom": "AIR LIQUIDE",
+   "isin": "FR0000120073",
+   "place": "XPAR"
+  },
+  {
+   "nom": "AIRBUS",
+   "isin": "NL0000235190",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ALSTOM",
+   "isin": "FR0010220475",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ALTEN",
+   "isin": "FR0000071946",
+   "place": "XPAR"
+  },
+  {
+   "nom": "AMUNDI",
+   "isin": "FR0004125920",
+   "place": "XPAR"
+  },
+  {
+   "nom": "APERAM",
+   "isin": "LU0569974404",
+   "place": "XAMS"
+  },
+  {
+   "nom": "ARCELORMITTAL SA",
+   "isin": "LU1598757687",
+   "place": "XAMS"
+  },
+  {
+   "nom": "ARGAN",
+   "isin": "FR0010481960",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ARKEMA",
+   "isin": "FR0010313833",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ATOS GROUP",
+   "isin": "FR001400X2S4",
+   "place": "XPAR"
+  },
+  {
+   "nom": "AXA",
+   "isin": "FR0000120628",
+   "place": "XPAR"
+  },
+  {
+   "nom": "AYVENS",
+   "isin": "FR0013258662",
+   "place": "XPAR"
+  },
+  {
+   "nom": "BIC",
+   "isin": "FR0000120966",
+   "place": "XPAR"
+  },
+  {
+   "nom": "BIOMERIEUX",
+   "isin": "FR0013280286",
+   "place": "XPAR"
+  },
+  {
+   "nom": "BNP PARIBAS ACT.A",
+   "isin": "FR0000131104",
+   "place": "XPAR"
+  },
+  {
+   "nom": "BOLLORE",
+   "isin": "FR0000039299",
+   "place": "XPAR"
+  },
+  {
+   "nom": "BOUYGUES",
+   "isin": "FR0000120503",
+   "place": "XPAR"
+  },
+  {
+   "nom": "BUREAU VERITAS",
+   "isin": "FR0006174348",
+   "place": "XPAR"
+  },
+  {
+   "nom": "CAPGEMINI",
+   "isin": "FR0000125338",
+   "place": "XPAR"
+  },
+  {
+   "nom": "CARMILA",
+   "isin": "FR0010828137",
+   "place": "XPAR"
+  },
+  {
+   "nom": "CARREFOUR",
+   "isin": "FR0000120172",
+   "place": "XPAR"
+  },
+  {
+   "nom": "CLARIANE",
+   "isin": "FR0010386334",
+   "place": "XPAR"
+  },
+  {
+   "nom": "COFACE",
+   "isin": "FR0010667147",
+   "place": "XPAR"
+  },
+  {
+   "nom": "COVIVIO",
+   "isin": "FR0000064578",
+   "place": "XPAR"
+  },
+  {
+   "nom": "CREDIT AGRICOLE",
+   "isin": "FR0000045072",
+   "place": "XPAR"
+  },
+  {
+   "nom": "DANONE",
+   "isin": "FR0000120644",
+   "place": "XPAR"
+  },
+  {
+   "nom": "DASSAULT AVIATION",
+   "isin": "FR0014004L86",
+   "place": "XPAR"
+  },
+  {
+   "nom": "DASSAULT SYSTEMES",
+   "isin": "FR0014003TT8",
+   "place": "XPAR"
+  },
+  {
+   "nom": "DBV TECHNOLOGIES",
+   "isin": "FR0010417345",
+   "place": "XPAR"
+  },
+  {
+   "nom": "DERICHEBOURG",
+   "isin": "FR0000053381",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EDENRED",
+   "isin": "FR0010908533",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EIFFAGE",
+   "isin": "FR0000130452",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ELIS",
+   "isin": "FR0012435121",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EMEIS",
+   "isin": "FR001400NLM4",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ENGIE",
+   "isin": "FR0010208488",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ERAMET",
+   "isin": "FR0000131757",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ESSILORLUXOTTICA",
+   "isin": "FR0000121667",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EURAZEO",
+   "isin": "FR0000121121",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EUROFINS SCIENT.",
+   "isin": "FR0014000MR3",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EURONEXT",
+   "isin": "NL0006294274",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EUTELSAT COMMUNIC.",
+   "isin": "FR0010221234",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EXAIL TECHNOLOGIES",
+   "isin": "FR0000062671",
+   "place": "XPAR"
+  },
+  {
+   "nom": "EXOSENS",
+   "isin": "FR001400Q9V2",
+   "place": "XPAR"
+  },
+  {
+   "nom": "FDJ UNITED",
+   "isin": "FR0013451333",
+   "place": "XPAR"
+  },
+  {
+   "nom": "FORVIA",
+   "isin": "FR0000121147",
+   "place": "XPAR"
+  },
+  {
+   "nom": "GECINA",
+   "isin": "FR0010040865",
+   "place": "XPAR"
+  },
+  {
+   "nom": "GENFIT",
+   "isin": "FR0004163111",
+   "place": "XPAR"
+  },
+  {
+   "nom": "GETLINK SE",
+   "isin": "FR0010533075",
+   "place": "XPAR"
+  },
+  {
+   "nom": "GTT",
+   "isin": "FR0011726835",
+   "place": "XPAR"
+  },
+  {
+   "nom": "HERMES INTL",
+   "isin": "FR0000052292",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ICADE",
+   "isin": "FR0000035081",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ID LOGISTICS GROUP",
+   "isin": "FR0010929125",
+   "place": "XPAR"
+  },
+  {
+   "nom": "IMERYS",
+   "isin": "FR0000120859",
+   "place": "XPAR"
+  },
+  {
+   "nom": "INVENTIVA",
+   "isin": "FR0013233012",
+   "place": "XPAR"
+  },
+  {
+   "nom": "IPSEN",
+   "isin": "FR0010259150",
+   "place": "XPAR"
+  },
+  {
+   "nom": "IPSOS",
+   "isin": "FR0000073298",
+   "place": "XPAR"
+  },
+  {
+   "nom": "JCDECAUX",
+   "isin": "FR0000077919",
+   "place": "XPAR"
+  },
+  {
+   "nom": "KERING",
+   "isin": "FR0000121485",
+   "place": "XPAR"
+  },
+  {
+   "nom": "KLEPIERRE",
+   "isin": "FR0000121964",
+   "place": "XPAR"
+  },
+  {
+   "nom": "L'OREAL",
+   "isin": "FR0000120321",
+   "place": "XPAR"
+  },
+  {
+   "nom": "LEGRAND",
+   "isin": "FR0010307819",
+   "place": "XPAR"
+  },
+  {
+   "nom": "LISI",
+   "isin": "FR0000050353",
+   "place": "XPAR"
+  },
+  {
+   "nom": "LVMH",
+   "isin": "FR0000121014",
+   "place": "XPAR"
+  },
+  {
+   "nom": "MAUREL ET PROM",
+   "isin": "FR0000051070",
+   "place": "XPAR"
+  },
+  {
+   "nom": "MEDINCELL",
+   "isin": "FR0004065605",
+   "place": "XPAR"
+  },
+  {
+   "nom": "MERCIALYS",
+   "isin": "FR0010241638",
+   "place": "XPAR"
+  },
+  {
+   "nom": "MERSEN",
+   "isin": "FR0000039620",
+   "place": "XPAR"
+  },
+  {
+   "nom": "METROPOLE TV",
+   "isin": "FR0000053225",
+   "place": "XPAR"
+  },
+  {
+   "nom": "MICHELIN",
+   "isin": "FR001400AJ45",
+   "place": "XPAR"
+  },
+  {
+   "nom": "NANOBIOTIX",
+   "isin": "FR0011341205",
+   "place": "XPAR"
+  },
+  {
+   "nom": "NEXANS",
+   "isin": "FR0000044448",
+   "place": "XPAR"
+  },
+  {
+   "nom": "OPMOBILITY",
+   "isin": "FR0000124570",
+   "place": "XPAR"
+  },
+  {
+   "nom": "ORANGE",
+   "isin": "FR0000133308",
+   "place": "XPAR"
+  },
+  {
+   "nom": "PERNOD RICARD",
+   "isin": "FR0000120693",
+   "place": "XPAR"
+  },
+  {
+   "nom": "PLUXEE",
+   "isin": "NL0015001W49",
+   "place": "XPAR"
+  },
+  {
+   "nom": "PUBLICIS GROUPE SA",
+   "isin": "FR0000130577",
+   "place": "XPAR"
+  },
+  {
+   "nom": "REMY COINTREAU",
+   "isin": "FR0000130395",
+   "place": "XPAR"
+  },
+  {
+   "nom": "RENAULT",
+   "isin": "FR0000131906",
+   "place": "XPAR"
+  },
+  {
+   "nom": "REXEL",
+   "isin": "FR0010451203",
+   "place": "XPAR"
+  },
+  {
+   "nom": "RUBIS",
+   "isin": "FR0013269123",
+   "place": "XPAR"
+  },
+  {
+   "nom": "S.E.B.",
+   "isin": "FR0000121709",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SAFRAN",
+   "isin": "FR0000073272",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SAINT GOBAIN",
+   "isin": "FR0000125007",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SANOFI",
+   "isin": "FR0000120578",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SARTORIUS STED BIO",
+   "isin": "FR0013154002",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SCHNEIDER ELECTRIC",
+   "isin": "FR0000121972",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SCOR SE",
+   "isin": "FR0010411983",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SES",
+   "isin": "LU0088087324",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SOCIETE GENERALE",
+   "isin": "FR0000130809",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SODEXO",
+   "isin": "FR0000121220",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SOITEC",
+   "isin": "FR0013227113",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SOLVAY",
+   "isin": "BE0003470755",
+   "place": "XBRU"
+  },
+  {
+   "nom": "SOPRA STERIA GROUP",
+   "isin": "FR0000050809",
+   "place": "XPAR"
+  },
+  {
+   "nom": "SPIE",
+   "isin": "FR0012757854",
+   "place": "XPAR"
+  },
+  {
+   "nom": "STELLANTIS NV",
+   "isin": "NL00150001Q9",
+   "place": "XPAR"
+  },
+  {
+   "nom": "STMICROELECTRONICS",
+   "isin": "NL0000226223",
+   "place": "XPAR"
+  },
+  {
+   "nom": "TECHNIP ENERGIES",
+   "isin": "NL0014559478",
+   "place": "XPAR"
+  },
+  {
+   "nom": "TELEPERFORMANCE",
+   "isin": "FR0000051807",
+   "place": "XPAR"
+  },
+  {
+   "nom": "TF1",
+   "isin": "FR0000054900",
+   "place": "XPAR"
+  },
+  {
+   "nom": "THALES",
+   "isin": "FR0000121329",
+   "place": "XPAR"
+  },
+  {
+   "nom": "TOTALENERGIES",
+   "isin": "FR0000120271",
+   "place": "XPAR"
+  },
+  {
+   "nom": "TRIGANO",
+   "isin": "FR0005691656",
+   "place": "XPAR"
+  },
+  {
+   "nom": "UBISOFT ENTERTAIN",
+   "isin": "FR0000054470",
+   "place": "XPAR"
+  },
+  {
+   "nom": "UNIBAIL-RODAMCO-WE",
+   "isin": "FR0013326246",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VALEO",
+   "isin": "FR0013176526",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VALLOUREC",
+   "isin": "FR0013506730",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VALNEVA",
+   "isin": "FR0004056851",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VEOLIA ENVIRON.",
+   "isin": "FR0000124141",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VICAT",
+   "isin": "FR0000031775",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VINCI",
+   "isin": "FR0000125486",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VIRBAC",
+   "isin": "FR0000031577",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VIRIDIEN",
+   "isin": "FR001400PVN6",
+   "place": "XPAR"
+  },
+  {
+   "nom": "VIVENDI SE",
+   "isin": "FR0000127771",
+   "place": "XPAR"
+  },
+  {
+   "nom": "Vusion",
+   "isin": "FR0010282822",
+   "place": "XPAR"
+  },
+  {
+   "nom": "WENDEL",
+   "isin": "FR0000121204",
+   "place": "XPAR"
+  },
+  {
+   "nom": "WORLDLINE",
+   "isin": "FR00140182K6",
+   "place": "XPAR"
+  }
+ ]
+}

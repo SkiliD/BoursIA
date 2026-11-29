@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Préambule | BoursIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Projets"><a href="index.html" data-id="accueil">Accueil</a><a href="preambule.html" data-id="preambule" aria-current="page">Préambule</a><a href="projet-marche.html" data-id="marche">MARCHÉ</a><a href="projet-ref.html" data-id="ref">RÉF</a><a href="projet-docs.html" data-id="docs">DOCS</a><a href="projet-rag.html" data-id="rag">RAG</a><a href="projet-valo.html" data-id="valo">VALO</a><a href="projet-prev.html" data-id="prev">PRÉV</a><a href="projet-risque.html" data-id="risque">RISQUE</a><a href="projet-ptf.html" data-id="ptf">PTF</a><a href="projet-app.html" data-id="app">APP</a><a href="projet-amf.html" data-id="amf">SIGNAUX-AMF</a><a href="projet-news.html" data-id="news">NEWS</a><a href="projet-analyste.html" data-id="analyste">ANALYSTE</a><a href="projet-esg.html" data-id="esg">ESG</a><a href="projet-groupe.html" data-id="groupe">GROUPE</a><a href="projet-sources.html" data-id="sources">SOURCES</a><a href="glossaire.html" data-id="glossaire">Glossaire</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="view" id="v-preambule">
+    <section class="hero">
+      <div class="label">BoursIA · à lire en semaine 1</div>
+      <h1>Préambule : comprendre le domaine avant de coder</h1>
+      <p class="lead">Avant d'écrire une ligne de code, il faut comprendre le métier : comment fonctionne la bourse, ce que sont les différents actifs, où se trouve l'information officielle, comment on mesure un risque et ce qu'un backtest peut ou ne peut pas prouver. Cette page présente le domaine et rassemble des ressources vérifiées.</p>
+    </section>
+
+    <div class="note" style="background:var(--accent-soft)">
+      <p><b>Fiche de synthèse du domaine</b> (une page par groupe) à rendre avant la séance 2, et petit oral en début de séance 2 pour échanger sur vos lectures.</p>
+    </div>
+
+    <section class="block">
+      <h2>Le domaine en bref</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>La bourse et les indices</h3>
+          <p>Les actions françaises s'échangent sur <b>Euronext Paris</b>, via un <b>carnet d'ordres</b> qui confronte acheteurs et vendeurs. Le <b>CAC 40</b> regroupe les 40 plus grandes sociétés par capitalisation et liquidité, le <b>SBF 120</b> en compte 120. Leur composition change régulièrement : une société qui en sort doit rester dans l'historique, sinon les backtests deviennent trop optimistes (biais du survivant).</p>
+        </div>
+        <div class="panel">
+          <h3>Les classes d'actifs</h3>
+          <p>Une <b>action</b> est une part du capital d'une société, une <b>obligation</b> un prêt (son prix baisse quand les taux montent), un <b>ETF</b> un fonds coté qui réplique un indice. S'y ajoutent les <b>devises</b> (taux de référence de la BCE), les <b>taux d'intérêt</b> (courbe des taux) et les <b>cryptoactifs</b>, encadrés en Europe par le règlement MiCA.</p>
+        </div>
+        <div class="panel">
+          <h3>L'information réglementée</h3>
+          <p>Les sociétés cotées publient un <b>rapport financier annuel</b>, dont les états financiers sont balisés au format européen <b>ESEF</b>, et souvent un <b>document d'enregistrement universel</b> de plusieurs centaines de pages. Ces documents sont centralisés sur info-financiere.gouv.fr. L'AMF publie aussi les <b>déclarations des dirigeants</b>, les <b>franchissements de seuils</b> et les <b>positions courtes nettes</b>.</p>
+        </div>
+        <div class="panel">
+          <h3>La valorisation</h3>
+          <p>On compare la <b>capitalisation</b> au résultat net (le <b>PER</b>) et la <b>valeur d'entreprise</b> (capitalisation + dette nette) à l'<b>EBITDA</b>. Ces multiples se lisent par rapport à l'historique de la société et à son secteur.</p>
+        </div>
+        <div class="panel">
+          <h3>Le risque et le portefeuille</h3>
+          <p>La <b>volatilité</b> mesure l'ampleur des variations, la <b>VaR</b> la perte qu'on ne dépassera qu'avec une faible probabilité, et les <b>corrélations</b> indiquent si les actifs baissent ensemble. La théorie de <b>Markowitz</b> montre que la diversification dépend de ces corrélations. La <b>parité de risque</b> répartit le risque plutôt que le capital.</p>
+        </div>
+        <div class="panel">
+          <h3>Prévoir et tester honnêtement</h3>
+          <p>Les modèles de prévision (ARIMA, GARCH, LSTM, modèles de fondation) doivent toujours être comparés à la <b>référence naïve</b> (« demain = aujourd'hui ») avec une validation glissante dans le temps. Un <b>backtest</b> peut être faussé par le biais du survivant, l'utilisation d'informations futures (look-ahead) ou le surapprentissage.</p>
+        </div>
+        <div class="panel">
+          <h3>L'ESG</h3>
+          <p>La directive <b>CSRD</b> impose aux grandes entreprises un rapport de durabilité selon les normes <b>ESRS</b>. Le règlement <b>SFDR</b> concerne les produits financiers, la <b>taxonomie</b> européenne les activités. Le <b>greenwashing</b> désigne des affirmations environnementales trompeuses, surveillées par l'AMF et l'ESMA.</p>
+        </div>
+        <div class="panel">
+          <h3>La régulation</h3>
+          <p>Le règlement européen sur les <b>abus de marché</b> (MAR) interdit les opérations d'initiés et la manipulation de cours, et encadre les recommandations d'investissement. La directive <b>MiFID II</b> définit le conseil en investissement, une activité soumise à agrément : c'est pourquoi BoursIA ne donne pas de conseil personnalisé.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Ressources vérifiées</h2>
+      <p>Toutes les adresses ont été ouvertes et vérifiées le 1er novembre 2026. Les cours LinkedIn Learning demandent un abonnement : vérifiez votre accès auprès de l'école.</p>
+
+      <h3>La bourse et les classes d'actifs</h3>
+      <div class="table-scroll"><table><thead><tr><th>Ressource</th><th>Type</th><th>Langue</th><th>Ce que vous y apprenez</th></tr></thead><tbody>
+        <tr><td><a href="https://www.amf-france.org/fr/espace-epargnants/comprendre-les-marches-financiers/quest-ce-quun-marche-financier" target="_blank" rel="noopener">Comprendre les marchés financiers</a> (AMF)</td><td>Guide officiel</td><td>FR</td><td>Marchés primaire et secondaire, marchés organisés</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/espace-epargnants/comprendre-les-marches-financiers/les-marches-dactions-et-les-principaux-indices-en-france" target="_blank" rel="noopener">Euronext, CAC 40 et SBF 120</a> (AMF)</td><td>Guide officiel</td><td>FR</td><td>Les marchés d'actions et les indices phares en France</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/espace-epargnants/comprendre-les-marches-financiers/les-ordres-de-bourse" target="_blank" rel="noopener">Les ordres de bourse</a> (AMF)</td><td>Guide officiel</td><td>FR</td><td>Types d'ordres et circuit d'exécution</td></tr>
+        <tr><td><a href="https://live.euronext.com/fr/products/indices/all-indices-documents" target="_blank" rel="noopener">Documents d'indices</a> (Euronext)</td><td>Officiel</td><td>EN</td><td>Règles de composition du CAC 40 et du SBF 120</td></tr>
+        <tr><td><a href="https://www.lafinancepourtous.com/pratique/placements/produits-de-gestion-collective-opc/trackers/" target="_blank" rel="noopener">Trackers (ETF)</a> (La finance pour tous)</td><td>Guide</td><td>FR</td><td>Ce qu'est un ETF</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/actions-obligations/obligations" target="_blank" rel="noopener">Investir dans les obligations</a> (AMF)</td><td>Guide officiel</td><td>FR</td><td>Le risque de taux</td></tr>
+        <tr><td><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">Taux de change de référence</a> et <a href="https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html" target="_blank" rel="noopener">courbes de taux</a> (BCE)</td><td>Données officielles</td><td>EN</td><td>Les données utilisées par le projet MARCHÉ</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/crypto-actifs-bitcoin-etc" target="_blank" rel="noopener">Investir dans les crypto-actifs</a> (AMF)</td><td>Guide officiel</td><td>FR</td><td>Risques et cadre MiCA</td></tr>
+      </tbody></table></div>
+
+      <h3>Information réglementée et signaux de l'AMF</h3>
+      <div class="table-scroll"><table><thead><tr><th>Ressource</th><th>Type</th><th>Langue</th><th>Ce que vous y apprenez</th></tr></thead><tbody>
+        <tr><td><a href="https://www.info-financiere.gouv.fr/" target="_blank" rel="noopener">info-financiere.gouv.fr</a></td><td>Officiel</td><td>FR</td><td>Le stockage officiel de l'information réglementée</td></tr>
+        <tr><td><a href="https://www.esma.europa.eu/issuer-disclosure/electronic-reporting" target="_blank" rel="noopener">Electronic Reporting (ESEF)</a> (ESMA)</td><td>Officiel</td><td>EN</td><td>Le format balisé des rapports annuels</td></tr>
+        <tr><td><a href="https://filings.xbrl.org/" target="_blank" rel="noopener">filings.xbrl.org</a></td><td>Données</td><td>EN</td><td>Les rapports ESEF européens, consultables par API</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/reglementation/doctrine/doc-2021-02" target="_blank" rel="noopener">Guide du document d'enregistrement universel</a> (AMF)</td><td>Officiel</td><td>FR</td><td>Structure du document utilisé par le RAG</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/formulaires-et-declarations/societes-cotees-et-operations-financieres/declarations-des-dirigeants" target="_blank" rel="noopener">Déclarations des dirigeants</a> (AMF)</td><td>Officiel</td><td>FR</td><td>Les règles de déclaration</td></tr>
+        <tr><td><a href="https://www.lafinancepourtous.com/decryptages/entreprise/bourse-et-actionnaires/franchissement-de-seuil/" target="_blank" rel="noopener">Franchissement de seuil</a> (La finance pour tous)</td><td>Guide</td><td>FR</td><td>Les seuils et leurs conséquences</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/actualites-publications/publications/open-data/data-visualisation-des-ventes-decouvert" target="_blank" rel="noopener">Ventes à découvert : data visualisation et open data</a> (AMF)</td><td>Données officielles</td><td>FR</td><td>Les positions courtes nettes publiées</td></tr>
+      </tbody></table></div>
+
+      <h3>Valorisation</h3>
+      <div class="table-scroll"><table><thead><tr><th>Ressource</th><th>Type</th><th>Langue</th><th>Ce que vous y apprenez</th></tr></thead><tbody>
+        <tr><td><a href="https://www.vernimmen.net/" target="_blank" rel="noopener">Vernimmen.net</a></td><td>Référence</td><td>FR</td><td>Glossaire, formules et quiz de finance d'entreprise</td></tr>
+        <tr><td><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm" target="_blank" rel="noopener">Damodaran Online</a> (NYU Stern)</td><td>Cours et données</td><td>EN</td><td>Valorisation, multiples sectoriels</td></tr>
+        <tr><td><a href="https://bpifrance-creation.fr/encyclopedie/reprendre-entreprise-etapes/diagnostiquer-evaluer/methode-rentabilite" target="_blank" rel="noopener">Évaluer une entreprise par sa rentabilité</a> (Bpifrance Création)</td><td>Guide</td><td>FR</td><td>PER, EBITDA, valeur d'entreprise et dette nette</td></tr>
+      </tbody></table></div>
+
+      <h3>Risque, portefeuille et backtest</h3>
+      <div class="table-scroll"><table><thead><tr><th>Ressource</th><th>Type</th><th>Langue</th><th>Ce que vous y apprenez</th></tr></thead><tbody>
+        <tr><td><a href="https://fr.wikipedia.org/wiki/Valeur_%C3%A0_risque" target="_blank" rel="noopener">Valeur à risque</a> et <a href="https://fr.wikipedia.org/wiki/Ratio_de_Sharpe" target="_blank" rel="noopener">ratio de Sharpe</a></td><td>Articles</td><td>FR</td><td>Deux mesures de base et leurs limites</td></tr>
+        <tr><td><a href="https://fr.wikipedia.org/wiki/Th%C3%A9orie_moderne_du_portefeuille" target="_blank" rel="noopener">Théorie moderne du portefeuille</a></td><td>Article</td><td>FR</td><td>Markowitz, frontière efficiente, rôle des corrélations</td></tr>
+        <tr><td><a href="https://en.wikipedia.org/wiki/Risk_parity" target="_blank" rel="noopener">Risk parity</a></td><td>Article</td><td>EN</td><td>La parité de risque</td></tr>
+        <tr><td><a href="https://analystprep.com/study-notes/cfa-level-2/problems-in-backtesting/" target="_blank" rel="noopener">Problems in Backtesting and Biases in Data</a> (AnalystPrep)</td><td>Cours</td><td>EN</td><td>Biais du survivant, look-ahead, data snooping</td></tr>
+        <tr><td><a href="https://am.vontobel.com/insights/backtesting-gone-wrong" target="_blank" rel="noopener">Backtesting Gone Wrong</a> (Vontobel)</td><td>Article</td><td>EN</td><td>Comment un biais fait passer un ratio de Sharpe de 0,09 à 2,08</td></tr>
+        <tr><td><a href="https://scholarworks.wmich.edu/math_pubs/42" target="_blank" rel="noopener">The Probability of Backtest Overfitting</a></td><td>Article académique</td><td>EN</td><td>Mesurer le surapprentissage d'un backtest</td></tr>
+        <tr><td><a href="https://arch.readthedocs.io/en/latest/univariate/introduction.html" target="_blank" rel="noopener">Introduction to ARCH Models</a> (bibliothèque arch)</td><td>Documentation</td><td>EN</td><td>Modéliser la volatilité avec GARCH</td></tr>
+        <tr><td><a href="https://pyportfolioopt.readthedocs.io/en/latest/" target="_blank" rel="noopener">PyPortfolioOpt</a> et <a href="https://github.com/ranaroussi/quantstats" target="_blank" rel="noopener">QuantStats</a></td><td>Documentation</td><td>EN</td><td>Construire un portefeuille et mesurer sa performance</td></tr>
+        <tr><td><a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/lecture-7-value-at-risk-var-models/" target="_blank" rel="noopener">Value At Risk Models</a> (MIT OpenCourseWare)</td><td>Cours vidéo</td><td>EN</td><td>La VaR vue par une banque</td></tr>
+      </tbody></table></div>
+
+      <h3>ESG et régulation</h3>
+      <div class="table-scroll"><table><thead><tr><th>Ressource</th><th>Type</th><th>Langue</th><th>Ce que vous y apprenez</th></tr></thead><tbody>
+        <tr><td><a href="https://finance.ec.europa.eu/capital-markets-union-and-financial-markets/company-reporting-and-auditing/company-reporting/corporate-sustainability-reporting_en" target="_blank" rel="noopener">Corporate Sustainability Reporting</a> (Commission européenne)</td><td>Officiel</td><td>EN</td><td>CSRD, ESRS et simplification « Omnibus »</td></tr>
+        <tr><td><a href="https://finance.ec.europa.eu/sustainable-finance/tools-and-standards/eu-taxonomy-sustainable-activities_en" target="_blank" rel="noopener">EU taxonomy for sustainable activities</a></td><td>Officiel</td><td>EN</td><td>La taxonomie verte européenne</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/actualites-publications/dossiers-thematiques/finance-durable" target="_blank" rel="noopener">Finance durable</a> (AMF)</td><td>Officiel</td><td>FR</td><td>SFDR, CSRD et lutte contre le greenwashing</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/espace-epargnants/comprendre-les-marches-financiers/la-surveillance-des-marches" target="_blank" rel="noopener">La surveillance des marchés</a> (AMF)</td><td>Guide officiel</td><td>FR</td><td>Abus de marché, opérations d'initiés, manipulation</td></tr>
+        <tr><td><a href="https://www.amf-france.org/fr/reglementation/doctrine/doc-2008-23" target="_blank" rel="noopener">Questions-réponses sur le conseil en investissement</a> (AMF)</td><td>Officiel</td><td>FR</td><td>Ce qu'est une recommandation personnalisée</td></tr>
+      </tbody></table></div>
+
+      <h3>Vidéos</h3>
+      <div class="table-scroll"><table><thead><tr><th>Vidéo</th><th>Chaîne</th><th>Langue</th><th>Sujet</th></tr></thead><tbody>
+        <tr><td><a href="https://www.youtube.com/watch?v=peVPhAWXBws" target="_blank" rel="noopener">Comment fonctionne la Bourse ?</a></td><td>MesFinances</td><td>FR</td><td>Actions, obligations, principes de base</td></tr>
+        <tr><td><a href="https://www.youtube.com/watch?v=DIZWgGOAzFg" target="_blank" rel="noopener">Comment fonctionne le carnet d'ordres et qu'est-ce que le spread ?</a></td><td>EducationFinance</td><td>FR</td><td>Le carnet d'ordres</td></tr>
+        <tr><td><a href="https://www.youtube.com/watch?v=ubsfoOhG1Do" target="_blank" rel="noopener">Un ETF ou un tracker, c'est quoi exactement ?</a></td><td>BeobankTV</td><td>FR</td><td>Les ETF</td></tr>
+        <tr><td><a href="https://www.youtube.com/watch?v=a1f-Zso8spk" target="_blank" rel="noopener">Value at Risk (VaR) Explained</a></td><td>Ryan O'Connell</td><td>EN</td><td>Trois méthodes de calcul de la VaR</td></tr>
+        <tr><td><a href="https://www.youtube.com/watch?v=h_BJ7sf1lks" target="_blank" rel="noopener">Modern Portfolio Theory and the Efficient Frontier Explained</a></td><td>Ryan O'Connell</td><td>EN</td><td>Markowitz et la frontière efficiente</td></tr>
+        <tr><td><a href="https://www.youtube.com/watch?v=bxT8cNHZLAE" target="_blank" rel="noopener">Qu'est-ce que la CSRD ?</a></td><td>FNEGE Médias</td><td>FR</td><td>La directive CSRD</td></tr>
+        <tr><td><a href="https://www.youtube.com/watch?v=8TJQhQ2GZ0Y" target="_blank" rel="noopener">16. Portfolio Management</a></td><td>MIT OpenCourseWare</td><td>EN</td><td>Construction de portefeuille, parité de risque</td></tr>
+      </tbody></table></div>
+
+      <h3>LinkedIn Learning</h3>
+      <div class="table-scroll"><table><thead><tr><th>Cours</th><th>Durée</th><th>Langue</th><th>Sujet</th></tr></thead><tbody>
+        <tr><td><a href="https://www.linkedin.com/learning/getting-started-with-python-for-finance" target="_blank" rel="noopener">Getting Started with Python for Finance</a></td><td>1 h 39</td><td>EN</td><td>Données et calculs financiers en Python</td></tr>
+        <tr><td><a href="https://www.linkedin.com/learning/paths/python-for-data-professionals-in-finance" target="_blank" rel="noopener">Python for Data Professionals in Finance</a> (parcours)</td><td>environ 12 h</td><td>EN</td><td>Parcours complet de 5 cours</td></tr>
+        <tr><td><a href="https://www.linkedin.com/learning/financial-portfolio-management-fundamentals" target="_blank" rel="noopener">Financial Portfolio Management Fundamentals</a></td><td>40 min</td><td>EN</td><td>Construction et mesure de performance d'un portefeuille</td></tr>
+        <tr><td><a href="https://www.linkedin.com/learning/finance-foundations-risk-management" target="_blank" rel="noopener">Finance Foundations: Risk Management</a></td><td>1 h 11</td><td>EN</td><td>Risques de change, de taux, de matières premières</td></tr>
+        <tr><td><a href="https://www.linkedin.com/learning/understanding-the-corporate-sustainability-reporting-directive-csrd" target="_blank" rel="noopener">Understanding the CSRD</a></td><td>1 h 15</td><td>EN</td><td>La directive CSRD</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="block">
+      <h2>Questions à se poser</h2>
+      <ol class="clean">
+        <li>Quelle différence entre le CAC 40, le CAC 40 dividendes réinvestis et le SBF 120 ? Pourquoi un backtest sur la composition actuelle du SBF 120 souffre-t-il du biais du survivant ?</li>
+        <li>Où trouver le rapport annuel d'une société du SBF 120, et sous quel format ? Quelles données sont balisées, et lesquelles restent du texte à traiter par RAG ?</li>
+        <li>Que signalent une déclaration de dirigeant, un franchissement de seuil et une position courte nette ? Pourquoi aucun de ces signaux n'est-il une recommandation ?</li>
+        <li>Pourquoi compare-t-on la valeur d'entreprise à l'EBITDA, mais la capitalisation au résultat net ?</li>
+        <li>Que mesure une VaR à 99 % sur 10 jours, et que ne mesure-t-elle pas ?</li>
+        <li>Pourquoi la diversification dépend-elle des corrélations ? Quelle différence entre Markowitz et la parité de risque ?</li>
+        <li>Pourquoi un modèle de prévision doit-il être comparé à la référence naïve, avec une validation glissante dans le temps ? Citez trois biais de backtest et la façon de les éviter.</li>
+        <li>Quelle différence entre CSRD, SFDR et taxonomie ? À partir de quand une plateforme d'information devient-elle du conseil en investissement ?</li>
+      </ol>
+    </section>
+  </div>
+  
+</main>
+<footer>
+  <div class="wrap">Clinique de l'IA · aivancity · MSc Artificial Intelligence for Business et MSc Intelligences Artificielles Génératives et Agentiques · 2026-2027</div>
+</footer>
+</body>
+</html>

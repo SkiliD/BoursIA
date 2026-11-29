@@ -1,0 +1,1086 @@
+{
+ "source": "https://live.euronext.com/fr/product/indices/FR0003999481-XPAR",
+ "date": "2026-11-27",
+ "lignes": [
+  {
+   "nom": "ABIVAX",
+   "isin": "FR0012333284",
+   "place": "XPAR",
+   "code": "ABVX.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ABIVAX",
+   "statut": "ok"
+  },
+  {
+   "nom": "ACCOR",
+   "isin": "FR0000120404",
+   "place": "XPAR",
+   "code": "AC.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ACCOR",
+   "statut": "ok"
+  },
+  {
+   "nom": "ADP",
+   "isin": "FR0010340141",
+   "place": "XPAR",
+   "code": "ADP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ADP",
+   "statut": "ok"
+  },
+  {
+   "nom": "AIR FRANCE -KLM",
+   "isin": "FR001400J770",
+   "place": "XPAR",
+   "code": "AF.PA",
+   "exchange": "XPAR",
+   "nom_yahoo": "Air France-KLM",
+   "statut": "ok"
+  },
+  {
+   "nom": "AIR LIQUIDE",
+   "isin": "FR0000120073",
+   "place": "XPAR",
+   "code": "AI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "AIR LIQUIDE",
+   "statut": "ok"
+  },
+  {
+   "nom": "AIRBUS",
+   "isin": "NL0000235190",
+   "place": "XPAR",
+   "code": "AIR.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "AIRBUS SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "ALSTOM",
+   "isin": "FR0010220475",
+   "place": "XPAR",
+   "code": "ALO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ALSTOM",
+   "statut": "ok"
+  },
+  {
+   "nom": "ALTEN",
+   "isin": "FR0000071946",
+   "place": "XPAR",
+   "code": "ATE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ALTEN",
+   "statut": "ok"
+  },
+  {
+   "nom": "AMUNDI",
+   "isin": "FR0004125920",
+   "place": "XPAR",
+   "code": "AMUN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "AMUNDI",
+   "statut": "ok"
+  },
+  {
+   "nom": "APERAM",
+   "isin": "LU0569974404",
+   "place": "XAMS",
+   "code": "APAM.AS",
+   "exchange": "AMS",
+   "nom_yahoo": "APERAM",
+   "statut": "ok"
+  },
+  {
+   "nom": "ARCELORMITTAL SA",
+   "isin": "LU1598757687",
+   "place": "XAMS",
+   "code": "MT.AS",
+   "exchange": "AMS",
+   "nom_yahoo": "ARCELORMITTAL SA",
+   "statut": "ok"
+  },
+  {
+   "nom": "ARGAN",
+   "isin": "FR0010481960",
+   "place": "XPAR",
+   "code": "ARG.PA",
+   "exchange": "XPAR",
+   "nom_yahoo": "Argan",
+   "statut": "ok"
+  },
+  {
+   "nom": "ARKEMA",
+   "isin": "FR0010313833",
+   "place": "XPAR",
+   "code": "AKE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ARKEMA",
+   "statut": "ok"
+  },
+  {
+   "nom": "ATOS GROUP",
+   "isin": "FR001400X2S4",
+   "place": "XPAR",
+   "code": "ATO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ATOS GROUP",
+   "statut": "ok"
+  },
+  {
+   "nom": "AXA",
+   "isin": "FR0000120628",
+   "place": "XPAR",
+   "code": "CS.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "AXA",
+   "statut": "ok"
+  },
+  {
+   "nom": "AYVENS",
+   "isin": "FR0013258662",
+   "place": "XPAR",
+   "code": "AYV.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "AYVENS",
+   "statut": "ok"
+  },
+  {
+   "nom": "BIC",
+   "isin": "FR0000120966",
+   "place": "XPAR",
+   "code": "BB.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "BIC",
+   "statut": "ok"
+  },
+  {
+   "nom": "BIOMERIEUX",
+   "isin": "FR0013280286",
+   "place": "XPAR",
+   "code": "BIM.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "BIOMERIEUX",
+   "statut": "ok"
+  },
+  {
+   "nom": "BNP PARIBAS ACT.A",
+   "isin": "FR0000131104",
+   "place": "XPAR",
+   "code": "BNP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "BNP PARIBAS ACT.A",
+   "statut": "ok"
+  },
+  {
+   "nom": "BOLLORE",
+   "isin": "FR0000039299",
+   "place": "XPAR",
+   "code": "BOL.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "BOLLORE SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "BOUYGUES",
+   "isin": "FR0000120503",
+   "place": "XPAR",
+   "code": "EN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "BOUYGUES",
+   "statut": "ok"
+  },
+  {
+   "nom": "BUREAU VERITAS",
+   "isin": "FR0006174348",
+   "place": "XPAR",
+   "code": "BVI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "BUREAU VERITAS",
+   "statut": "ok"
+  },
+  {
+   "nom": "CAPGEMINI",
+   "isin": "FR0000125338",
+   "place": "XPAR",
+   "code": "CAP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "CAPGEMINI",
+   "statut": "ok"
+  },
+  {
+   "nom": "CARMILA",
+   "isin": "FR0010828137",
+   "place": "XPAR",
+   "code": "CARM.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "CARMILA",
+   "statut": "ok"
+  },
+  {
+   "nom": "CARREFOUR",
+   "isin": "FR0000120172",
+   "place": "XPAR",
+   "code": "CA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "CARREFOUR",
+   "statut": "ok"
+  },
+  {
+   "nom": "CLARIANE",
+   "isin": "FR0010386334",
+   "place": "XPAR",
+   "code": "CLARI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "CLARIANE SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "COFACE",
+   "isin": "FR0010667147",
+   "place": "XPAR",
+   "code": "COFA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "COFACE",
+   "statut": "ok"
+  },
+  {
+   "nom": "COVIVIO",
+   "isin": "FR0000064578",
+   "place": "XPAR",
+   "code": "COV.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "COVIVIO",
+   "statut": "ok"
+  },
+  {
+   "nom": "CREDIT AGRICOLE",
+   "isin": "FR0000045072",
+   "place": "XPAR",
+   "code": "ACA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "CREDIT AGRICOLE",
+   "statut": "ok"
+  },
+  {
+   "nom": "DANONE",
+   "isin": "FR0000120644",
+   "place": "XPAR",
+   "code": "BN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "DANONE",
+   "statut": "ok"
+  },
+  {
+   "nom": "DASSAULT AVIATION",
+   "isin": "FR0014004L86",
+   "place": "XPAR",
+   "code": "AM.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "DASSAULT AVIATION",
+   "statut": "ok"
+  },
+  {
+   "nom": "DASSAULT SYSTEMES",
+   "isin": "FR0014003TT8",
+   "place": "XPAR",
+   "code": "DSY.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "DASSAULT SYSTEMES",
+   "statut": "ok"
+  },
+  {
+   "nom": "DBV TECHNOLOGIES",
+   "isin": "FR0010417345",
+   "place": "XPAR",
+   "code": "DBV.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "DBV TECHNOLOGIES",
+   "statut": "ok"
+  },
+  {
+   "nom": "DERICHEBOURG",
+   "isin": "FR0000053381",
+   "place": "XPAR",
+   "code": "DBG.PA",
+   "exchange": "XPAR",
+   "nom_yahoo": "Derichebourg SA",
+   "statut": "ok"
+  },
+  {
+   "nom": "EDENRED",
+   "isin": "FR0010908533",
+   "place": "XPAR",
+   "code": "EDEN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EDENRED",
+   "statut": "ok"
+  },
+  {
+   "nom": "EIFFAGE",
+   "isin": "FR0000130452",
+   "place": "XPAR",
+   "code": "FGR.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EIFFAGE",
+   "statut": "ok"
+  },
+  {
+   "nom": "ELIS",
+   "isin": "FR0012435121",
+   "place": "XPAR",
+   "code": "ELIS.PA",
+   "exchange": "XPAR",
+   "nom_yahoo": "Elis SA",
+   "statut": "ok"
+  },
+  {
+   "nom": "EMEIS",
+   "isin": "FR001400NLM4",
+   "place": "XPAR",
+   "code": "EMEIS.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EMEIS",
+   "statut": "ok"
+  },
+  {
+   "nom": "ENGIE",
+   "isin": "FR0010208488",
+   "place": "XPAR",
+   "code": "ENGI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ENGIE",
+   "statut": "ok"
+  },
+  {
+   "nom": "ERAMET",
+   "isin": "FR0000131757",
+   "place": "XPAR",
+   "code": "ERA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ERAMET",
+   "statut": "ok"
+  },
+  {
+   "nom": "ESSILORLUXOTTICA",
+   "isin": "FR0000121667",
+   "place": "XPAR",
+   "code": "EL.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ESSILORLUXOTTICA",
+   "statut": "ok"
+  },
+  {
+   "nom": "EURAZEO",
+   "isin": "FR0000121121",
+   "place": "XPAR",
+   "code": "RF.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EURAZEO SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "EUROFINS SCIENT.",
+   "isin": "FR0014000MR3",
+   "place": "XPAR",
+   "code": "ERF.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EUROFINS SCIENT.",
+   "statut": "ok"
+  },
+  {
+   "nom": "EURONEXT",
+   "isin": "NL0006294274",
+   "place": "XPAR",
+   "code": "ENX.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EURONEXT",
+   "statut": "ok"
+  },
+  {
+   "nom": "EUTELSAT COMMUNIC.",
+   "isin": "FR0010221234",
+   "place": "XPAR",
+   "code": "ETL.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EUTELSAT COMMUNIC.",
+   "statut": "ok"
+  },
+  {
+   "nom": "EXAIL TECHNOLOGIES",
+   "isin": "FR0000062671",
+   "place": "XPAR",
+   "code": "EXA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EXAIL TECHNOLOGIES",
+   "statut": "ok"
+  },
+  {
+   "nom": "EXOSENS",
+   "isin": "FR001400Q9V2",
+   "place": "XPAR",
+   "code": "EXENS.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "EXOSENS",
+   "statut": "ok"
+  },
+  {
+   "nom": "FDJ UNITED",
+   "isin": "FR0013451333",
+   "place": "XPAR",
+   "code": "FDJU.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "FDJ UNITED",
+   "statut": "ok"
+  },
+  {
+   "nom": "FORVIA",
+   "isin": "FR0000121147",
+   "place": "XPAR",
+   "code": "FRVIA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "FORVIA",
+   "statut": "ok"
+  },
+  {
+   "nom": "GECINA",
+   "isin": "FR0010040865",
+   "place": "XPAR",
+   "code": "GFC.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "GECINA",
+   "statut": "ok"
+  },
+  {
+   "nom": "GENFIT",
+   "isin": "FR0004163111",
+   "place": "XPAR",
+   "code": "GNFT.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "GENFIT",
+   "statut": "ok"
+  },
+  {
+   "nom": "GETLINK SE",
+   "isin": "FR0010533075",
+   "place": "XPAR",
+   "code": "GET.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "GETLINK SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "GTT",
+   "isin": "FR0011726835",
+   "place": "XPAR",
+   "code": "GTT.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "GAZTRANSPORT & TECHNIGAZ",
+   "statut": "ok"
+  },
+  {
+   "nom": "HERMES INTL",
+   "isin": "FR0000052292",
+   "place": "XPAR",
+   "code": "RMS.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "HERMES INTL",
+   "statut": "ok"
+  },
+  {
+   "nom": "ICADE",
+   "isin": "FR0000035081",
+   "place": "XPAR",
+   "code": "ICAD.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ICADE",
+   "statut": "ok"
+  },
+  {
+   "nom": "ID LOGISTICS GROUP",
+   "isin": "FR0010929125",
+   "place": "XPAR",
+   "code": "IDL.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ID LOGISTICS GROUP",
+   "statut": "ok"
+  },
+  {
+   "nom": "IMERYS",
+   "isin": "FR0000120859",
+   "place": "XPAR",
+   "code": "NK.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "IMERYS",
+   "statut": "ok"
+  },
+  {
+   "nom": "INVENTIVA",
+   "isin": "FR0013233012",
+   "place": "XPAR",
+   "code": "IVA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "INVENTIVA",
+   "statut": "ok"
+  },
+  {
+   "nom": "IPSEN",
+   "isin": "FR0010259150",
+   "place": "XPAR",
+   "code": "IPN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "IPSEN",
+   "statut": "ok"
+  },
+  {
+   "nom": "IPSOS",
+   "isin": "FR0000073298",
+   "place": "XPAR",
+   "code": "IPS.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "IPSOS",
+   "statut": "ok"
+  },
+  {
+   "nom": "JCDECAUX",
+   "isin": "FR0000077919",
+   "place": "XPAR",
+   "code": "DEC.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "JCDECAUX SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "KERING",
+   "isin": "FR0000121485",
+   "place": "XPAR",
+   "code": "KER.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "KERING",
+   "statut": "ok"
+  },
+  {
+   "nom": "KLEPIERRE",
+   "isin": "FR0000121964",
+   "place": "XPAR",
+   "code": "LI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "KLEPIERRE",
+   "statut": "ok"
+  },
+  {
+   "nom": "L'OREAL",
+   "isin": "FR0000120321",
+   "place": "XPAR",
+   "code": "OR.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "L'OREAL",
+   "statut": "ok"
+  },
+  {
+   "nom": "LEGRAND",
+   "isin": "FR0010307819",
+   "place": "XPAR",
+   "code": "LR.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "LEGRAND",
+   "statut": "ok"
+  },
+  {
+   "nom": "LISI",
+   "isin": "FR0000050353",
+   "place": "XPAR",
+   "code": "FII.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "LISI",
+   "statut": "ok"
+  },
+  {
+   "nom": "LVMH",
+   "isin": "FR0000121014",
+   "place": "XPAR",
+   "code": "MC.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "LVMH",
+   "statut": "ok"
+  },
+  {
+   "nom": "MAUREL ET PROM",
+   "isin": "FR0000051070",
+   "place": "XPAR",
+   "code": "MAU.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "MAUREL ET PROM",
+   "statut": "ok"
+  },
+  {
+   "nom": "MEDINCELL",
+   "isin": "FR0004065605",
+   "place": "XPAR",
+   "code": "MEDCL.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "MEDINCELL S.A.",
+   "statut": "ok"
+  },
+  {
+   "nom": "MERCIALYS",
+   "isin": "FR0010241638",
+   "place": "XPAR",
+   "code": "MERY.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "MERCIALYS",
+   "statut": "ok"
+  },
+  {
+   "nom": "MERSEN",
+   "isin": "FR0000039620",
+   "place": "XPAR",
+   "code": "MRN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "MERSEN",
+   "statut": "ok"
+  },
+  {
+   "nom": "METROPOLE TV",
+   "isin": "FR0000053225",
+   "place": "XPAR",
+   "code": "MMT.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "METROPOLE TV",
+   "statut": "ok"
+  },
+  {
+   "nom": "MICHELIN",
+   "isin": "FR001400AJ45",
+   "place": "XPAR",
+   "code": "ML.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "MICHELIN",
+   "statut": "ok"
+  },
+  {
+   "nom": "NANOBIOTIX",
+   "isin": "FR0011341205",
+   "place": "XPAR",
+   "code": "NANO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "NANOBIOTIX",
+   "statut": "ok"
+  },
+  {
+   "nom": "NEXANS",
+   "isin": "FR0000044448",
+   "place": "XPAR",
+   "code": "NEX.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "NEXANS",
+   "statut": "ok"
+  },
+  {
+   "nom": "OPMOBILITY",
+   "isin": "FR0000124570",
+   "place": "XPAR",
+   "code": "OPM.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "OPMOBILITY",
+   "statut": "ok"
+  },
+  {
+   "nom": "ORANGE",
+   "isin": "FR0000133308",
+   "place": "XPAR",
+   "code": "ORA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "ORANGE",
+   "statut": "ok"
+  },
+  {
+   "nom": "PERNOD RICARD",
+   "isin": "FR0000120693",
+   "place": "XPAR",
+   "code": "RI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "PERNOD RICARD",
+   "statut": "ok"
+  },
+  {
+   "nom": "PLUXEE",
+   "isin": "NL0015001W49",
+   "place": "XPAR",
+   "code": "PLX.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "PLUXEE N.V.",
+   "statut": "ok"
+  },
+  {
+   "nom": "PUBLICIS GROUPE SA",
+   "isin": "FR0000130577",
+   "place": "XPAR",
+   "code": "PUB.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "PUBLICIS GROUPE SA",
+   "statut": "ok"
+  },
+  {
+   "nom": "REMY COINTREAU",
+   "isin": "FR0000130395",
+   "place": "XPAR",
+   "code": "RCO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "REMY COINTREAU",
+   "statut": "ok"
+  },
+  {
+   "nom": "RENAULT",
+   "isin": "FR0000131906",
+   "place": "XPAR",
+   "code": "RNO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "RENAULT",
+   "statut": "ok"
+  },
+  {
+   "nom": "REXEL",
+   "isin": "FR0010451203",
+   "place": "XPAR",
+   "code": "RXL.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "REXEL",
+   "statut": "ok"
+  },
+  {
+   "nom": "RUBIS",
+   "isin": "FR0013269123",
+   "place": "XPAR",
+   "code": "RUI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "RUBIS",
+   "statut": "ok"
+  },
+  {
+   "nom": "S.E.B.",
+   "isin": "FR0000121709",
+   "place": "XPAR",
+   "code": "SK.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "S.E.B.",
+   "statut": "ok"
+  },
+  {
+   "nom": "SAFRAN",
+   "isin": "FR0000073272",
+   "place": "XPAR",
+   "code": "SAF.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SAFRAN",
+   "statut": "ok"
+  },
+  {
+   "nom": "SAINT GOBAIN",
+   "isin": "FR0000125007",
+   "place": "XPAR",
+   "code": "SGO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SAINT GOBAIN",
+   "statut": "ok"
+  },
+  {
+   "nom": "SANOFI",
+   "isin": "FR0000120578",
+   "place": "XPAR",
+   "code": "SAN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SANOFI",
+   "statut": "ok"
+  },
+  {
+   "nom": "SARTORIUS STED BIO",
+   "isin": "FR0013154002",
+   "place": "XPAR",
+   "code": "DIM.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SARTORIUS STED BIO",
+   "statut": "ok"
+  },
+  {
+   "nom": "SCHNEIDER ELECTRIC",
+   "isin": "FR0000121972",
+   "place": "XPAR",
+   "code": "SU.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SCHNEIDER ELECTRIC SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "SCOR SE",
+   "isin": "FR0010411983",
+   "place": "XPAR",
+   "code": "SCR.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SCOR SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "SES",
+   "isin": "LU0088087324",
+   "place": "XPAR",
+   "code": "SESG.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SES",
+   "statut": "ok"
+  },
+  {
+   "nom": "SOCIETE GENERALE",
+   "isin": "FR0000130809",
+   "place": "XPAR",
+   "code": "GLE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SOCIETE GENERALE",
+   "statut": "ok"
+  },
+  {
+   "nom": "SODEXO",
+   "isin": "FR0000121220",
+   "place": "XPAR",
+   "code": "SW.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SODEXO",
+   "statut": "ok"
+  },
+  {
+   "nom": "SOITEC",
+   "isin": "FR0013227113",
+   "place": "XPAR",
+   "code": "SOI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SOITEC",
+   "statut": "ok"
+  },
+  {
+   "nom": "SOLVAY",
+   "isin": "BE0003470755",
+   "place": "XBRU",
+   "code": "SOLB.BR",
+   "exchange": "BRU",
+   "nom_yahoo": "SOLVAY",
+   "statut": "ok"
+  },
+  {
+   "nom": "SOPRA STERIA GROUP",
+   "isin": "FR0000050809",
+   "place": "XPAR",
+   "code": "SOP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SOPRA STERIA GROUP",
+   "statut": "ok"
+  },
+  {
+   "nom": "SPIE",
+   "isin": "FR0012757854",
+   "place": "XPAR",
+   "code": "SPIE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "SPIE",
+   "statut": "ok"
+  },
+  {
+   "nom": "STELLANTIS NV",
+   "isin": "NL00150001Q9",
+   "place": "XPAR",
+   "code": "STLAP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "correction manuelle",
+   "statut": "ok"
+  },
+  {
+   "nom": "STMICROELECTRONICS",
+   "isin": "NL0000226223",
+   "place": "XPAR",
+   "code": "STMPA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "STMICROELECTRONICS",
+   "statut": "ok"
+  },
+  {
+   "nom": "TECHNIP ENERGIES",
+   "isin": "NL0014559478",
+   "place": "XPAR",
+   "code": "TE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "TECHNIP ENERGIES N.V.",
+   "statut": "ok"
+  },
+  {
+   "nom": "TELEPERFORMANCE",
+   "isin": "FR0000051807",
+   "place": "XPAR",
+   "code": "TEP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "TELEPERFORMANCE",
+   "statut": "ok"
+  },
+  {
+   "nom": "TF1",
+   "isin": "FR0000054900",
+   "place": "XPAR",
+   "code": "TFI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "TF1",
+   "statut": "ok"
+  },
+  {
+   "nom": "THALES",
+   "isin": "FR0000121329",
+   "place": "XPAR",
+   "code": "HO.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "THALES",
+   "statut": "ok"
+  },
+  {
+   "nom": "TOTALENERGIES",
+   "isin": "FR0000120271",
+   "place": "XPAR",
+   "code": "TTE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "TOTALENERGIES",
+   "statut": "ok"
+  },
+  {
+   "nom": "TRIGANO",
+   "isin": "FR0005691656",
+   "place": "XPAR",
+   "code": "TRI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "TRIGANO",
+   "statut": "ok"
+  },
+  {
+   "nom": "UBISOFT ENTERTAIN",
+   "isin": "FR0000054470",
+   "place": "XPAR",
+   "code": "UBI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "UBISOFT ENTERTAIN",
+   "statut": "ok"
+  },
+  {
+   "nom": "UNIBAIL-RODAMCO-WE",
+   "isin": "FR0013326246",
+   "place": "XPAR",
+   "code": "URW.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "UNIBAIL-RODAMCO-WESTFIELD",
+   "statut": "ok"
+  },
+  {
+   "nom": "VALEO",
+   "isin": "FR0013176526",
+   "place": "XPAR",
+   "code": "FR.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VALEO",
+   "statut": "ok"
+  },
+  {
+   "nom": "VALLOUREC",
+   "isin": "FR0013506730",
+   "place": "XPAR",
+   "code": "VK.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VALLOUREC",
+   "statut": "ok"
+  },
+  {
+   "nom": "VALNEVA",
+   "isin": "FR0004056851",
+   "place": "XPAR",
+   "code": "VLA.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VALNEVA SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "VEOLIA ENVIRON.",
+   "isin": "FR0000124141",
+   "place": "XPAR",
+   "code": "VIE.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VEOLIA ENVIRON.",
+   "statut": "ok"
+  },
+  {
+   "nom": "VICAT",
+   "isin": "FR0000031775",
+   "place": "XPAR",
+   "code": "VCT.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VICAT",
+   "statut": "ok"
+  },
+  {
+   "nom": "VINCI",
+   "isin": "FR0000125486",
+   "place": "XPAR",
+   "code": "DG.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VINCI",
+   "statut": "ok"
+  },
+  {
+   "nom": "VIRBAC",
+   "isin": "FR0000031577",
+   "place": "XPAR",
+   "code": "VIRP.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VIRBAC",
+   "statut": "ok"
+  },
+  {
+   "nom": "VIRIDIEN",
+   "isin": "FR001400PVN6",
+   "place": "XPAR",
+   "code": "VIRI.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VIRIDIEN",
+   "statut": "ok"
+  },
+  {
+   "nom": "VIVENDI SE",
+   "isin": "FR0000127771",
+   "place": "XPAR",
+   "code": "VIV.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "VIVENDI SE",
+   "statut": "ok"
+  },
+  {
+   "nom": "Vusion",
+   "isin": "FR0010282822",
+   "place": "XPAR",
+   "code": "VU.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "Vusion",
+   "statut": "ok"
+  },
+  {
+   "nom": "WENDEL",
+   "isin": "FR0000121204",
+   "place": "XPAR",
+   "code": "MF.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "WENDEL",
+   "statut": "ok"
+  },
+  {
+   "nom": "WORLDLINE",
+   "isin": "FR00140182K6",
+   "place": "XPAR",
+   "code": "WLN.PA",
+   "exchange": "PAR",
+   "nom_yahoo": "WORLDLINE",
+   "statut": "ok"
+  }
+ ]
+}

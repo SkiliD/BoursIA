@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadrage du projet MARCHÉ (BoursIA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+
+.prompt { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 8px 0 4px; font-family: var(--f-mono); font-size: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.etape { margin-top: 28px; }
+.etape h2 { display: flex; gap: 12px; align-items: baseline; }
+.etape h2 .num { font-family: var(--f-mono); font-size: .95rem; color: var(--accent); }
+.rubrique { margin-top: 14px; }
+.rubrique > .label { display: block; margin-bottom: 4px; }
+.questions { background: var(--amber-soft); border-radius: 8px; padding: 12px 16px 12px 34px; margin-top: 14px; }
+.questions li { margin: 4px 0; }
+.decision { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+.verif { background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+table.sites { width: 100%; border-collapse: collapse; font-size: .97rem; }
+table.sites th, table.sites td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cadrage h2 { margin-top: 30px; } .cadrage p, .cadrage ul, .cadrage ol { margin-top: 8px; } .cadrage ul, .cadrage ol { padding-left: 22px; } .cadrage table { border-collapse: collapse; width: 100%; margin-top: 10px; } .cadrage th, .cadrage td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../BoursIA/index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Navigation"><a href="seance2_boursia_etudiant.html">Guide de réalisation</a><a href="#" aria-current="page">Cadrage</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="view">
+<section class="p-head">
+  <span class="p-code">Séance 2 · Cadrage du projet</span>
+  <h1>Cadrage du projet MARCHÉ (BoursIA)</h1>
+</section>
+<section class="block cadrage">
+<h2>1. Le projet en une phrase</h2>
+<p>Collecter les prix quotidiens des actions du SBF 120, des grands indices et d'une sélection d'ETF, ainsi que les taux de change et les taux d'intérêt de la BCE, puis contrôler leur qualité pour livrer aux autres projets des données propres et comparables.</p>
+<h2>2. Ce que le projet livre</h2>
+<ul>
+<li>Un <strong>programme Python documenté</strong>, lancé à la main : <code>python -m marche</code>.</li>
+<li>Une <strong>base PostgreSQL</strong> <code>boursia</code> : <code>actifs</code> (référentiel), <code>prix</code> (ouverture, plus haut, plus bas, clôture, clôture ajustée, volume), <code>operations</code> (dividendes, divisions d'actions), <code>series_bce</code> (devises et taux).</li>
+<li>La <strong>liste des actifs</strong> (<code>config/actifs.yaml</code>), dont la composition officielle du SBF 120.</li>
+<li>Un <strong>contrôle de qualité</strong> à chaque passage, un journal CSV et un bilan lisible.</li>
+</ul>
+<h2>3. Les sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Données</th>
+<th>Accès</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>yfinance</strong> (Yahoo Finance)</td>
+<td>Actions, indices, ETF : prix quotidiens, dividendes, divisions</td>
+<td>Sans clé. Non officielle : usage personnel et de recherche, peut cesser sans prévenir</td>
+</tr>
+<tr>
+<td><strong>API de la BCE</strong></td>
+<td>Taux de change de référence, courbe des taux de la zone euro, €STR</td>
+<td>Sans clé, officielle</td>
+</tr>
+<tr>
+<td><strong>Euronext</strong></td>
+<td>Composition officielle du SBF 120 (téléchargée à la main, au format PDF)</td>
+<td>Site public</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Les règles</h2>
+<ol>
+<li>Une ligne par actif et par jour : relancer ne crée aucun doublon ; une valeur corrigée par la source remplace l'ancienne.</li>
+<li>Premier passage : 5 ans d'historique. Ensuite : reprise depuis la dernière date, moins 5 jours (cours corrigés).</li>
+<li>Les codes yfinance sont retrouvés à partir de l'ISIN officiel, et leur place de cotation est vérifiée.</li>
+<li>Chaque passage contrôle la qualité et signale les anomalies, sans les corriger automatiquement.</li>
+<li>Aucun paramètre écrit en dur dans le code.</li>
+</ol>
+<h2>5. Hors périmètre</h2>
+<ul>
+<li>Les cryptoactifs (option de la fiche).</li>
+<li>L'agent superviseur prévu dans la fiche : non réalisé dans ce projet.</li>
+<li>Les sources de secours avec clé (Alpha Vantage, Twelve Data) : plus tard si nécessaire.</li>
+</ul>
+<h2>6. Critères de réussite</h2>
+<ul>
+<li>Chaque actif a son historique en base, ou une anomalie signalée.</li>
+<li>Relancer ne crée aucun doublon.</li>
+<li>Les anomalies de qualité sont listées dans le bilan, avec leur cause quand elle est connue.</li>
+</ul>
+<h2>7. Décisions</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Décision</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23/11/2026</td>
+<td>Les 120 actions du SBF 120 (composition Euronext du 20/11/2026)</td>
+<td>Demande de l'enseignant</td>
+</tr>
+<tr>
+<td>23/11/2026</td>
+<td>Composition récupérée par une impression PDF de la page Euronext</td>
+<td>Le site sert la liste chiffrée aux programmes : on ne la déchiffre pas</td>
+</tr>
+<tr>
+<td>23/11/2026</td>
+<td>Codes yfinance retrouvés par l'ISIN, Stellantis corrigé à la main (Paris au lieu de Milan)</td>
+<td>Fiabilité de la correspondance</td>
+</tr>
+<tr>
+<td>23/11/2026</td>
+<td>S&amp;P 500 et Nasdaq gardés comme indices de référence internationaux (en dollars)</td>
+<td>Comparer avec le marché américain</td>
+</tr>
+<tr>
+<td>23/11/2026</td>
+<td>Pas de cryptoactifs, pas d'agent</td>
+<td>Se concentrer sur les données</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Ce qui a été fait</h2>
+<ul>
+<li>Premier passage (23/11/2026) : <strong>164 618 prix</strong> pour 131 actifs sur 5 ans, <strong>635 opérations</strong> sur titres, <strong>14 050 valeurs</strong> de la BCE.</li>
+<li><strong>58 anomalies</strong> signalées par le contrôle de qualité (voir docs/bilan_marche.md). Elles se rangent en trois familles :</li>
+<li><strong>événements réels</strong> : Abivax +510 % le 23/07/2025 (résultats d'essai clinique), Vivendi −78 % le 09/12/2024 (scission en quatre sociétés), restructurations d'Atos, d'Emeis et d'Eutelsat ;</li>
+<li><strong>erreurs de la source</strong> : Atos passe de 48,53 € à 4 187 € le 12/11/2024, un regroupement d'actions mal reporté par Yahoo ; le cours de Stellantis (3,13 €) paraît anormal ;</li>
+<li>
+<p><strong>historiques courts ou manquants</strong> : Exosens et Pluxee (entrées en Bourse en 2024), Unibail-Rodamco-Westfield (historique Yahoo seulement depuis avril 2023), l'indice SBF 120 (un seul jour chez Yahoo).</p>
+</li>
+<li>
+<p>Contrôle des variations passé sur la clôture ajustée : toujours 58 anomalies, car Yahoo ajuste déjà la clôture des divisions d'actions. Les anomalies restantes sont donc de vrais événements ou des erreurs de la source.</p>
+</li>
+<li>Second passage (incrémental) : 651 prix mis à jour, aucun doublon.</li>
+</ul>
+<h2>9. Ce qu'il reste à faire</h2>
+<ul>
+<li>(Séance 2, reste à faire) Une source de secours gratuite (Twelve Data ou Alpha Vantage) pour vérifier les cas douteux (Stellantis, Atos) et compléter l'indice SBF 120.</li>
+<li>Plus tard : la collecte quotidienne automatique.</li>
+</ul>
+</section>
+</div>
+</main>
+</body>
+</html>

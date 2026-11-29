@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glossaire | BoursIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Projets"><a href="index.html" data-id="accueil">Accueil</a><a href="preambule.html" data-id="preambule">Préambule</a><a href="projet-marche.html" data-id="marche">MARCHÉ</a><a href="projet-ref.html" data-id="ref">RÉF</a><a href="projet-docs.html" data-id="docs">DOCS</a><a href="projet-rag.html" data-id="rag">RAG</a><a href="projet-valo.html" data-id="valo">VALO</a><a href="projet-prev.html" data-id="prev">PRÉV</a><a href="projet-risque.html" data-id="risque">RISQUE</a><a href="projet-ptf.html" data-id="ptf">PTF</a><a href="projet-app.html" data-id="app">APP</a><a href="projet-amf.html" data-id="amf">SIGNAUX-AMF</a><a href="projet-news.html" data-id="news">NEWS</a><a href="projet-analyste.html" data-id="analyste">ANALYSTE</a><a href="projet-esg.html" data-id="esg">ESG</a><a href="projet-groupe.html" data-id="groupe">GROUPE</a><a href="projet-sources.html" data-id="sources">SOURCES</a><a href="glossaire.html" data-id="glossaire" aria-current="page">Glossaire</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="view" id="v-glossaire">
+    <section class="hero">
+      <div class="label">BoursIA</div>
+      <h1>Glossaire</h1>
+      <p class="lead">Les abréviations et les termes techniques utilisés dans les fiches, par ordre alphabétique.</p>
+    </section>
+    <div class="table-scroll">
+      <table class="gloss">
+        <thead><tr><th>Terme</th><th>Signification</th></tr></thead>
+        <tbody id="glossbody"><tr><td>AHP</td><td>Analytic Hierarchy Process : méthode qui fixe des poids à partir de comparaisons deux à deux faites par des experts.</td></tr><tr><td>AMF</td><td>Autorité des marchés financiers : le régulateur des marchés financiers en France.</td></tr><tr><td>ARIMA, SARIMA</td><td>Modèles statistiques classiques de prévision des séries temporelles (SARIMA ajoute la saisonnalité).</td></tr><tr><td>Backtest</td><td>Simulation d'une méthode d'investissement sur des données passées.</td></tr><tr><td>BCE</td><td>Banque centrale européenne : publie les taux de change de référence et les courbes de taux.</td></tr><tr><td>Bêta</td><td>Sensibilité d'une action aux mouvements de l'ensemble du marché.</td></tr><tr><td>Biais du survivant</td><td>Erreur qui consiste à n'étudier que les sociétés encore présentes aujourd'hui, en oubliant celles qui ont disparu.</td></tr><tr><td>CAC 40, SBF 120</td><td>Indices des 40 et des 120 plus grandes sociétés cotées à Paris.</td></tr><tr><td>Chronos, TimesFM, Moirai</td><td>Modèles de fondation pour séries temporelles (Amazon, Google, Salesforce), préentraînés sur de très nombreuses séries.</td></tr><tr><td>ClimateBERT</td><td>Modèle de langage spécialisé dans les textes sur le climat.</td></tr><tr><td>Clôture ajustée</td><td>Prix de clôture corrigé des dividendes et des divisions d'actions, pour comparer les prix dans le temps.</td></tr><tr><td>CSRD, ESRS</td><td>Directive européenne sur le rapport de durabilité des entreprises, et normes qui en fixent le contenu.</td></tr><tr><td>Document d'enregistrement universel</td><td>Document annuel de plusieurs centaines de pages publié par les sociétés cotées : activité, risques, gouvernance, comptes.</td></tr><tr><td>Drawdown</td><td>Perte maximale : la plus forte baisse entre un sommet et un creux.</td></tr><tr><td>EBITDA</td><td>Résultat avant intérêts, impôts, dépréciations et amortissements.</td></tr><tr><td>ESEF</td><td>European Single Electronic Format : format européen balisé des rapports annuels des sociétés cotées.</td></tr><tr><td>ESG</td><td>Environnement, social, gouvernance : les critères extra-financiers d'analyse d'une entreprise.</td></tr><tr><td>ETF</td><td>Fonds coté en bourse qui réplique un indice (aussi appelé tracker).</td></tr><tr><td>Expected Shortfall</td><td>Perte moyenne au-delà de la VaR, les jours vraiment mauvais.</td></tr><tr><td>F-score de Piotroski</td><td>Score public de qualité financière fondé sur neuf critères simples.</td></tr><tr><td>FinBERT</td><td>Modèle de langage spécialisé dans les textes financiers en anglais.</td></tr><tr><td>Franchissement de seuil</td><td>Passage d'un actionnaire au-dessus ou en dessous de 5 %, 10 %, 20 %… du capital, déclaré à l'AMF.</td></tr><tr><td>GARCH</td><td>Modèle statistique de prévision de la volatilité.</td></tr><tr><td>GLEIF, LEI</td><td>Fondation qui gère le LEI, identifiant international unique d'une société, et publie les liens maison mère / filiale.</td></tr><tr><td>Greenwashing</td><td>Affirmations environnementales trompeuses.</td></tr><tr><td>HRP</td><td>Hierarchical Risk Parity : méthode de portefeuille qui regroupe les titres semblables avant de répartir le risque.</td></tr><tr><td>ISIN</td><td>Identifiant international unique d'un titre financier.</td></tr><tr><td>Look-ahead</td><td>Biais qui consiste à utiliser, dans une simulation, une information qui n'était pas encore disponible.</td></tr><tr><td>LSTM, GRU</td><td>Réseaux de neurones adaptés aux séquences, utilisés pour la prévision de séries temporelles.</td></tr><tr><td>MAR</td><td>Règlement européen sur les abus de marché : opérations d'initiés, manipulation de cours, recommandations d'investissement.</td></tr><tr><td>Markowitz</td><td>Théorie de la construction de portefeuille qui optimise le couple rendement-risque en tenant compte des corrélations.</td></tr><tr><td>MCP</td><td>Model Context Protocol : standard ouvert qui permet aux agents d'IA d'utiliser des outils et des données.</td></tr><tr><td>MiFID II</td><td>Directive européenne qui encadre notamment le conseil en investissement.</td></tr><tr><td>Opération sur titres</td><td>Événement qui modifie un titre : dividende, division d'actions, augmentation de capital, fusion, changement d'ISIN.</td></tr><tr><td>Parité de risque</td><td>Méthode de portefeuille où chaque actif contribue autant au risque total.</td></tr><tr><td>PER</td><td>Price Earnings Ratio : cours de l'action divisé par le bénéfice par action.</td></tr><tr><td>Position courte nette</td><td>Pari d'un investisseur sur la baisse d'une action, publié par l'AMF au-delà de 0,5 % du capital.</td></tr><tr><td>RAG</td><td>Retrieval-Augmented Generation : recherche des passages pertinents avant de les faire traiter par un LLM.</td></tr><tr><td>RAGAS</td><td>Outil d'évaluation automatique des systèmes RAG.</td></tr><tr><td>Ratio de Sharpe</td><td>Rendement excédentaire d'un portefeuille divisé par sa volatilité.</td></tr><tr><td>Recherche hybride</td><td>Combinaison d'une recherche par mots-clés et d'une recherche par embeddings.</td></tr><tr><td>Référence naïve</td><td>Prévision la plus simple possible (« demain = aujourd'hui »), à laquelle tout modèle doit être comparé.</td></tr><tr><td>Régime de marché</td><td>Période de marché aux caractéristiques stables : calme, tendue ou de crise.</td></tr><tr><td>SFDR</td><td>Règlement européen sur la publication d'informations de durabilité par les produits financiers.</td></tr><tr><td>Shrinkage</td><td>Méthode qui rend plus robuste l'estimation des corrélations entre actifs.</td></tr><tr><td>Taux sans risque</td><td>Rendement d'un placement considéré sans risque, référence des calculs de performance.</td></tr><tr><td>Taxonomie verte</td><td>Classification européenne des activités économiques considérées comme durables.</td></tr><tr><td>Ticker</td><td>Code court d'un titre sur un marché (par exemple TTE pour TotalEnergies à Paris).</td></tr><tr><td>Valeur d'entreprise</td><td>Capitalisation boursière augmentée de la dette nette.</td></tr><tr><td>VaR</td><td>Valeur à risque : perte qu'on ne dépassera qu'avec une faible probabilité sur une période donnée.</td></tr><tr><td>Volatilité</td><td>Ampleur des variations d'un prix.</td></tr><tr><td>Walk-forward</td><td>Validation glissante dans le temps : entraîner sur le passé, tester sur la période suivante, puis avancer.</td></tr><tr><td>XBRL</td><td>Langage de balisage des données financières, utilisé par le format ESEF.</td></tr><tr><td>yfinance</td><td>Bibliothèque Python non officielle qui récupère les données de Yahoo Finance, réservée à un usage personnel et de recherche.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  
+</main>
+<footer>
+  <div class="wrap">Clinique de l'IA · aivancity · MSc Artificial Intelligence for Business et MSc Intelligences Artificielles Génératives et Agentiques · 2026-2027</div>
+</footer>
+</body>
+</html>
