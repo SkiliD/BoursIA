@@ -53,8 +53,8 @@ TAUX = [
 PARAMETRES = {
     "historique_premier_passage_jours": 1825,  # 5 ans, règle du cadrage
     "reprise_jours": 5,                        # reprise = dernière date - 5 jours
-    "taille_lot": 15,
-    "pause_entre_lots_s": 1.5,
+    "taille_lot": 45,                        # 45 tickers par requête = 1 seul appel réseau
+    "pause_entre_lots_s": 0.5,
     "tentatives": 3,
     "seuil_variation_pct": 30,
     "retard_max_jours": 3,

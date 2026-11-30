@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
@@ -43,49 +44,69 @@ def fenetre(derniere: date | None, parametres: Parametres, complet: bool, aujour
     return debut, aujourdhui + timedelta(days=1)
 
 
-def _valeur(ligne, colonne: str):
-    valeur = ligne.get(colonne)
-    if valeur is None:
+def _colonne(donnees: pd.DataFrame, nom: str):
+    return donnees[nom].to_numpy() if nom in donnees.columns else None
+
+
+def _valeur(tableau, position: int):
+    """Valeur d'une colonne à une position, ou None si absente ou NaN."""
+    if tableau is None:
+        return None
+    brut = tableau[position]
+    if brut is None:
         return None
     try:
-        if pd.isna(valeur):
+        if brut != brut:  # NaN (et NaT)
             return None
     except (TypeError, ValueError):
-        pass
-    return valeur
+        return brut
+    return brut
 
 
 def normaliser(code: str, donnees: pd.DataFrame, source: str = "yfinance") -> tuple[list[tuple], list[tuple]]:
-    """Transforme un DataFrame Yahoo en lignes de prix et d'opérations."""
+    """Transforme un DataFrame Yahoo en lignes de prix et d'opérations.
+
+    Lecture colonne par colonne (`to_numpy`) plutôt que `iterrows` : mesuré ×19
+    sur 57 600 lignes (3,6 s -> 0,2 s), soit ~10 s par passage complet.
+    """
     prix: list[tuple] = []
     operations: list[tuple] = []
     if donnees is None or donnees.empty or "Close" not in donnees.columns:
         return prix, operations
 
-    for horodatage, ligne in donnees.iterrows():
-        cloture = _valeur(ligne, "Close")
+    clotures = _colonne(donnees, "Close")
+    ouvertures = _colonne(donnees, "Open")
+    hauts = _colonne(donnees, "High")
+    bas = _colonne(donnees, "Low")
+    ajustees = _colonne(donnees, "Adj Close")
+    volumes = _colonne(donnees, "Volume")
+    dividendes = _colonne(donnees, "Dividends")
+    divisions = _colonne(donnees, "Stock Splits")
+    jours = [getattr(horodatage, "date", lambda: horodatage)() for horodatage in donnees.index]
+
+    for position, jour in enumerate(jours):
+        cloture = _valeur(clotures, position)
         if cloture is None:
             continue
-        jour = horodatage.date() if hasattr(horodatage, "date") else horodatage
-        ajustee = _valeur(ligne, "Adj Close")
-        volume = _valeur(ligne, "Volume")
+        ajustee = _valeur(ajustees, position)
+        volume = _valeur(volumes, position)
         prix.append(
             (
                 code,
                 jour,
-                _valeur(ligne, "Open"),
-                _valeur(ligne, "High"),
-                _valeur(ligne, "Low"),
+                _valeur(ouvertures, position),
+                _valeur(hauts, position),
+                _valeur(bas, position),
                 float(cloture),
                 float(ajustee) if ajustee is not None else float(cloture),
                 int(volume) if volume is not None else None,
                 source,
             )
         )
-        dividende = _valeur(ligne, "Dividends")
+        dividende = _valeur(dividendes, position)
         if dividende is not None and float(dividende) > 0:
             operations.append((code, jour, "dividende", None, float(dividende)))
-        division = _valeur(ligne, "Stock Splits")
+        division = _valeur(divisions, position)
         if division is not None and float(division) != 0:
             ratio = float(division)
             operations.append((code, jour, "division" if ratio > 1 else "regroupement", ratio, None))
@@ -158,11 +179,21 @@ def collecter_bce(
     parametres = config.parametres
     resultat = ResultatBCE(demandes=len(config.series_bce))
     debut, fin = fenetre(None, parametres, True, aujourdhui)
-    for actif in config.series_bce:
+
+    def telecharger(actif: Actif) -> tuple[Actif, list[tuple[date, float]] | None, Exception | None]:
         try:
-            valeurs = source.telecharger(actif.code, debut, fin - timedelta(days=1))
-        except Exception as exc:
-            resultat.erreurs.append(f"{actif.code} : {exc}")
+            return actif, source.telecharger(actif.code, debut, fin - timedelta(days=1)), None
+        except Exception as exc:  # réseau, série inconnue
+            return actif, None, exc
+
+    # Une série BCE prend ~1 s, et onze séries se téléchargent sans risque en parallèle :
+    # six requêtes simultanées divisent le temps de la BCE sans déclencher de limitation.
+    with ThreadPoolExecutor(max_workers=min(6, len(config.series_bce) or 1)) as groupe:
+        reponses = list(groupe.map(telecharger, config.series_bce))
+
+    for actif, valeurs, erreur in reponses:
+        if erreur is not None:
+            resultat.erreurs.append(f"{actif.code} : {erreur}")
             resultat.vides.append(actif.code)
             continue
         if not valeurs:

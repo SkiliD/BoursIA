@@ -15,7 +15,7 @@ import yfinance as yf
 from dotenv import load_dotenv
 
 CAS_DOUTEUX = [
-    ("ATOS.PA", date(2024, 11, 12), "Regroupement d'actions mal reporté selon le cadrage"),
+    ("ATO.PA", date(2024, 11, 12), "Regroupement d'actions mal reporté selon le cadrage"),
     ("STLAP.PA", date(2026, 11, 27), "Cours de Stellantis signalé comme anormal dans le cadrage"),
     ("^SBF120", date(2026, 11, 27), "Indice SBF 120 : un seul jour chez Yahoo"),
 ]

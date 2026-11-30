@@ -6,7 +6,7 @@ import argparse
 import os
 import sys
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -55,17 +55,26 @@ def _verifier(config, url: str) -> int:
     except Exception as exc:
         print(f"Base : ÉCHEC — {exc}")
         return 1
+    aujourdhui = date.today()
+    debut = aujourdhui - timedelta(days=30)
     try:
         exemple = config.instruments_prix[0]
-        donnees = YFinanceSource(pause_s=0.5, tentatives=2).telecharger([exemple.code], date.today().replace(day=1), date.today())
-        print(f"yfinance : OK ({exemple.code}, {len(donnees.get(exemple.code, []))} lignes ce mois)")
+        donnees = YFinanceSource(pause_s=0.5, tentatives=2).telecharger([exemple.code], debut, aujourdhui + timedelta(days=1))
+        lignes = len(donnees.get(exemple.code, []))
+        if not lignes:
+            print(f"yfinance : ÉCHEC — aucune ligne pour {exemple.code} sur 30 jours")
+            return 1
+        print(f"yfinance : OK ({exemple.code}, {lignes} lignes sur 30 jours)")
     except Exception as exc:
         print(f"yfinance : ÉCHEC — {exc}")
         return 1
     try:
         serie = config.series_bce[0]
-        valeurs = BCESource(tentatives=2).telecharger(serie.code, date.today().replace(day=1), date.today())
-        print(f"BCE : OK ({serie.code}, {len(valeurs)} valeurs ce mois)")
+        valeurs = BCESource(tentatives=2).telecharger(serie.code, debut, aujourdhui)
+        if not valeurs:
+            print(f"BCE : ÉCHEC — aucune valeur pour {serie.code} sur 30 jours")
+            return 1
+        print(f"BCE : OK ({serie.code}, {len(valeurs)} valeurs sur 30 jours)")
     except Exception as exc:
         print(f"BCE : ÉCHEC — {exc}")
         return 1

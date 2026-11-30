@@ -21,8 +21,8 @@ class ErreurConfig(Exception):
 class Parametres:
     historique_premier_passage_jours: int = 1825
     reprise_jours: int = 5
-    taille_lot: int = 15
-    pause_entre_lots_s: float = 1.5
+    taille_lot: int = 45
+    pause_entre_lots_s: float = 0.5
     tentatives: int = 3
     seuil_variation_pct: float = 30.0
     retard_max_jours: int = 3
