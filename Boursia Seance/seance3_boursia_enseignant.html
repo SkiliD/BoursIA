@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARCHÉ : lancer le programme soi-même</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+
+.prompt { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 8px 0 4px; font-family: var(--f-mono); font-size: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.etape { margin-top: 28px; }
+.etape h2 { display: flex; gap: 12px; align-items: baseline; }
+.etape h2 .num { font-family: var(--f-mono); font-size: .95rem; color: var(--accent); }
+.rubrique { margin-top: 14px; }
+.rubrique > .label { display: block; margin-bottom: 4px; }
+.questions { background: var(--amber-soft); border-radius: 8px; padding: 12px 16px 12px 34px; margin-top: 14px; }
+.questions li { margin: 4px 0; }
+.decision { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+.verif { background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+table.sites { width: 100%; border-collapse: collapse; font-size: .97rem; }
+table.sites th, table.sites td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.question { margin-top: 22px; color: var(--accent); } .etape p, .etape ul { margin-top: 8px; }</style>
+<style>
+.etape h2 .num { display:inline-block; margin-right:10px; color:var(--accent); }
+pre.cmd { background:#1e1e1e; color:#e6e6e6; border-radius:8px; padding:12px 14px; overflow-x:auto; font-family:var(--f-mono); font-size:.9rem; margin-top:8px; white-space:pre; }
+.verif { border-left:4px solid var(--accent); padding:8px 14px; margin-top:12px; background:rgba(0,0,0,.03); }
+table.pb { width:100%; border-collapse:collapse; margin-top:10px; }
+table.pb th, table.pb td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+.etape p, .etape ul { margin-top:8px; } .etape ul { padding-left:22px; }
+.rubrique { margin-top: 16px; } .rubrique > .label { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../BoursIA/index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Navigation"><a href="seance2_boursia_enseignant.html">Séance 2 (réponses)</a><a href="seance3_boursia_enseignant.html" aria-current="page">Séance 3 : lancer le programme</a><a href="seance3_boursia_suivi.html">Séance 3 : suivi des étudiants</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="view">
+<section class="p-head">
+  <span class="p-code">Séance 3 · Projet MARCHÉ · Enseignant</span>
+  <h1>Lancer le programme soi-même</h1>
+  <p class="lead" style="font-size:1.15rem;color:var(--muted)">Faire tourner BoursIA avec une commande, sans l'IA, et vérifier le résultat dans la base, le bilan et le journal.</p>
+</section>
+<section class="block etape" id="etape-1"><h2><span class="num">Étape 1</span>Avant de commencer</h2><ul><li><b>PostgreSQL</b> doit tourner : touche Windows, <i>Services</i>, <code>postgresql-x64-18</code> « En cours d'exécution ».</li><li><b>pgAdmin</b> ouvert, pour regarder les résultats.</li><li>Notez les <b>nombres avant</b> : dans pgAdmin, base <code>boursia</code>, <i>Query Tool</i> :</li></ul><pre class="cmd">SELECT (SELECT count(*) FROM actifs)     AS actifs,
+       (SELECT count(*) FROM prix)       AS prix,
+       (SELECT count(*) FROM operations) AS operations,
+       (SELECT count(*) FROM series_bce) AS series_bce;</pre><div class="verif"><span class="label">À vérifier</span><p>Au 23 novembre 2026 : 142 actifs, 164 618 prix, 635 opérations, 14 050 valeurs de la BCE. Gardez ces nombres pour l'étape 5.</p></div></section>
+<section class="block etape" id="etape-2"><h2><span class="num">Étape 2</span>Ouvrir un terminal dans le dossier du projet</h2><p>Dans VS Code : <b>Terminal → Nouveau terminal</b> (PowerShell). Puis :</p><pre class="cmd">cd C:\work\Aivancity\Clinic_IA\2026-2027-AIB-IAGA\plateforme_boursia\projet_boursIA\01_marche</pre><div class="verif"><span class="label">À vérifier</span><p>Le terminal affiche le chemin du dossier <code>01_marche</code>.</p></div></section>
+<section class="block etape" id="etape-3"><h2><span class="num">Étape 3</span>Lancer les tests (facultatif, une quinzaine de secondes)</h2><pre class="cmd">.venv\Scripts\python -m pytest</pre><p>Les tests sont dans <code>tests/test_marche.py</code> : la liste des actifs (120 actions, sans doublon, chacune avec son ISIN et un code qui correspond à sa place de cotation), les paramètres, et le calcul de la période (5 ans au premier passage, puis la dernière date moins 5 jours).</p><div class="verif"><span class="label">À vérifier</span><p>La dernière ligne indique <code>3 passed</code> (en vert) : les 3 tests ont réussi. En cas d'échec, elle indique par exemple <code>2 passed, 1 failed</code>, en rouge.</p></div></section>
+<section class="block etape" id="etape-4"><h2><span class="num">Étape 4</span>Lancer le programme</h2><pre class="cmd">.venv\Scripts\python -m marche</pre><p>Les 131 actifs de Yahoo (120 actions, 6 indices, 5 ETF) par paquets de 20 avec une pause, puis les 11 séries de la BCE, puis le contrôle de qualité. Comme la base contient déjà 5 ans d'historique, seuls les derniers jours sont téléchargés (depuis la dernière date en base, moins 5 jours) : comptez 1 à 2 minutes.</p><div class="verif"><span class="label">À vérifier</span><p>À la fin, un récapitulatif : les prix reçus, les valeurs de la BCE reçues, et le nombre d'anomalies.</p></div></section>
+<section class="block etape" id="etape-5"><h2><span class="num">Étape 5</span>Regarder le résultat</h2><p><b>Les données</b>, dans pgAdmin (<i>Query Tool</i>) : les derniers jours de TotalEnergies, en euros et en dollars.</p><pre class="cmd">SELECT p.date, p.cloture AS cours_eur, p.cloture * b.valeur AS cours_usd
+FROM prix p JOIN series_bce b ON b.date = p.date AND b.code = 'EXR/D.USD.EUR.SP00.A'
+WHERE p.code = 'TTE.PA' ORDER BY p.date DESC LIMIT 10;</pre><p><b>Le bilan</b> : <code>docs/bilan_marche.md</code> dans VS Code, aperçu avec <code>Ctrl+Maj+V</code>. Le passage le plus récent est en haut, avec le tableau des anomalies.</p><p><b>Le journal</b> : <code>journal/journal_marche.csv</code> dans Excel (une ligne par passage).</p><div class="verif"><span class="label">À vérifier</span><p>Le cours de TotalEnergies correspond à celui d'un site de Bourse, à la même date. Les chiffres du terminal, du bilan et du journal concordent.</p></div></section>
+<section class="block etape" id="etape-6"><h2><span class="num">Étape 6</span>Relancer : aucun doublon</h2><pre class="cmd">.venv\Scripts\python -m marche</pre><div class="verif"><span class="label">À vérifier</span><p>Les totaux (requête de l'étape 1) n'augmentent que des jours nouveaux, s'il y en a : les derniers jours, déjà en base, sont mis à jour, pas ajoutés une seconde fois.</p></div></section>
+<section class="block"><h2>En cas de problème</h2><table class="pb"><thead><tr><th>Ce que vous voyez</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td><code>connection refused</code> ou erreur de connexion à la base</td><td>PostgreSQL n'est pas démarré : dans <i>Services</i>, démarrez <code>postgresql-x64-18</code>.</td></tr><tr><td><code>No module named marche</code></td><td>Le terminal n'est pas dans le dossier <code>01_marche</code> : refaites l'étape 2.</td></tr><tr><td>Des actifs sans données, ou un message de Yahoo</td><td>yfinance n'est pas une API officielle : Yahoo limite parfois les requêtes. Relancez plus tard.</td></tr><tr><td>Beaucoup d'anomalies « cotation en retard »</td><td>Normal un lundi matin ou après un jour férié : les marchés étaient fermés. Le seuil est dans <code>config/parametres.yaml</code> (<code>retard_max_jours</code>).</td></tr></tbody></table></section>
+</div>
+</main>
+</body>
+</html>

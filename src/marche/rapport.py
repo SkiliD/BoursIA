@@ -62,7 +62,11 @@ def construire_section(
         "",
         f"- Durée : {duree_s:.1f} s",
         f"- Actifs de prix : {prix.ok}/{prix.demandes} avec données",
-        f"- Prix reçus : {_nombre(prix.prix_recus)} · nouveaux : {_nombre(prix.prix_nouveaux)} · écrits : {_nombre(prix.prix_ecrits)}",
+        (
+            f"- Prix reçus : {_nombre(prix.prix_recus)} · "
+            f"nouveaux : {_nombre(prix.prix_nouveaux)} · "
+            f"écrits : {_nombre(prix.prix_ecrits)}"
+        ),
         f"- Opérations sur titres : {_nombre(prix.operations_ecrites)}",
         f"- Séries BCE : {bce.ok}/{bce.demandes} · valeurs reçues : {_nombre(bce.valeurs_recues)}",
         f"- Anomalies : {len(anomalies)}",
@@ -91,7 +95,8 @@ def construire_section(
         for anomalie in anomalies[:80]:
             cause = f"{anomalie.cause} ({anomalie.classement})" if anomalie.cause else anomalie.classement
             lignes.append(
-                f"| {anomalie.code} — {anomalie.nom} | {anomalie.date or '—'} | {anomalie.libelle} | {anomalie.valeur} | {cause} |"
+                f"| {anomalie.code} — {anomalie.nom} | {anomalie.date or '—'} "
+                f"| {anomalie.libelle} | {anomalie.valeur} | {cause} |"
             )
         if len(anomalies) > 80:
             lignes.append(f"\n*{len(anomalies) - 80} anomalies supplémentaires dans la base, non listées ici.*")
@@ -105,6 +110,7 @@ def construire_section(
 
 
 def prependre_bilan(chemin: str | Path, section: str) -> None:
+    """Insère une section sous le titre, sans toucher aux passages précédents."""
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     if chemin.exists():

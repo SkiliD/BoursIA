@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARCHÉ : suivi des étudiants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Mise en page : une colonne de lecture, navigation par projet en haut, chaque projet = une fiche au même gabarit */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #dbe1ea;
+  --accent: #3b4ba6;
+  --accent-soft: #e7e9f7;
+  --amber: #b8730f;
+  --amber-soft: #fbefdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e3f2e8;
+  --warn: #a8432f;
+  --warn-soft: #f8e6e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+    --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+    --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172030; --ink: #e6ebf2; --muted: #9aa7bb; --line: #2a3648;
+  --accent: #9aa8ff; --accent-soft: #23284a; --amber: #e8a646; --amber-soft: #3a2a12;
+  --ok: #6cc28f; --ok-soft: #173023; --warn: #ec8c77; --warn-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête et navigation */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.projects { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.projects a {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; background: var(--bg);
+}
+nav.projects a:hover { border-color: var(--accent); }
+nav.projects a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+main { padding-block: 32px 64px; }
+.view { display: flex; flex-direction: column; gap: 40px; }
+section.block { display: flex; flex-direction: column; gap: 14px; }
+
+/* Accueil */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 4px; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--f-display); font-size: 1.05rem; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+
+/* Schéma d'architecture */
+.archi { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+.layer-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.node {
+  flex: 1 1 170px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 2px;
+}
+a.node:hover { border-color: var(--accent); }
+.node .code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.82rem; }
+.node .t { font-weight: 700; line-height: 1.25; }
+.node .s { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+.node.data { background: var(--accent-soft); border-color: transparent; }
+.flow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.flow div:last-child { color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+.flow div:last-child::before { content: "↓ "; color: var(--accent); font-weight: 700; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td a.pcode { font-family: var(--f-mono); font-weight: 600; text-decoration: none; }
+
+/* Difficulté */
+.diff { display: inline-flex; gap: 3px; vertical-align: middle; }
+.diff i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.diff i.on { background: var(--amber); }
+.pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.socle { background: var(--ok-soft); color: var(--ok); }
+.pill.avance { background: var(--accent-soft); color: var(--accent); }
+.pill.bonus { background: var(--amber-soft); color: var(--amber); }
+
+/* Listes et grilles */
+ul.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { font-size: 1.02rem; }
+pre.code {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink);
+}
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note b { color: var(--warn); }
+.steps { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 16px 20px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step b { display: block; }
+.step span { color: var(--muted); }
+
+/* Fiche projet */
+.p-head { display: flex; flex-direction: column; gap: 14px; }
+.p-code { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.p-meta .v { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tri .panel .label { color: var(--accent); }
+.iface { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.iface .panel { gap: 6px; }
+.iface .mono { word-break: break-word; }
+.cv { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; }
+.cv q { font-style: italic; quotes: "« " " »"; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.pager a { text-decoration: none; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .layer, .flow { grid-template-columns: 1fr; gap: 6px; }
+  .layer-name { padding-top: 0; }
+  .flow div:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+ol.clean { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.pill.obligatoire { background: var(--ok-soft); color: var(--ok); }
+.pill.choix { background: var(--accent-soft); color: var(--accent); }
+.tri4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tri4 .panel .label { color: var(--accent); }
+.extra { display: flex; flex-direction: column; gap: 12px; }
+.extra h3 { margin-top: 6px; }
+.extra p { max-width: 72ch; }
+td b, th b { font-weight: 700; }
+.gloss td:first-child { font-weight: 700; white-space: nowrap; }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.models .panel dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.models .panel dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.models .panel dd { margin: 0; }
+
+.prompt { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 8px 0 4px; font-family: var(--f-mono); font-size: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.etape { margin-top: 28px; }
+.etape h2 { display: flex; gap: 12px; align-items: baseline; }
+.etape h2 .num { font-family: var(--f-mono); font-size: .95rem; color: var(--accent); }
+.rubrique { margin-top: 14px; }
+.rubrique > .label { display: block; margin-bottom: 4px; }
+.questions { background: var(--amber-soft); border-radius: 8px; padding: 12px 16px 12px 34px; margin-top: 14px; }
+.questions li { margin: 4px 0; }
+.decision { background: var(--ok-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+.verif { background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+table.sites { width: 100%; border-collapse: collapse; font-size: .97rem; }
+table.sites th, table.sites td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.question { margin-top: 22px; color: var(--accent); } .etape p, .etape ul { margin-top: 8px; }</style>
+<style>
+.etape h2 .num { display:inline-block; margin-right:10px; color:var(--accent); }
+pre.cmd { background:#1e1e1e; color:#e6e6e6; border-radius:8px; padding:12px 14px; overflow-x:auto; font-family:var(--f-mono); font-size:.9rem; margin-top:8px; white-space:pre; }
+.verif { border-left:4px solid var(--accent); padding:8px 14px; margin-top:12px; background:rgba(0,0,0,.03); }
+table.pb { width:100%; border-collapse:collapse; margin-top:10px; }
+table.pb th, table.pb td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+.etape p, .etape ul { margin-top:8px; } .etape ul { padding-left:22px; }
+.rubrique { margin-top: 16px; } .rubrique > .label { display: block; margin-bottom: 4px; }
+</style>
+<style>
+.prompt { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 8px 0 4px; font-family: var(--f-mono); font-size: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../BoursIA/index.html">Bours<span>IA</span></a>
+    <nav class="projects" aria-label="Navigation"><a href="seance2_boursia_enseignant.html">Séance 2 (réponses)</a><a href="seance3_boursia_enseignant.html">Séance 3 : lancer le programme</a><a href="seance3_boursia_suivi.html" aria-current="page">Séance 3 : suivi des étudiants</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="view">
+<section class="p-head">
+  <span class="p-code">Séance 3 · Projet MARCHÉ</span>
+  <h1>Suivi des étudiants, étape par étape</h1>
+  <p class="lead" style="font-size:1.15rem;color:var(--muted)">Pour chaque étape du guide de la séance 2 : ce que vous regardez, ce que vous vérifiez vous-même, une question à l'oral, des exemples tirés du projet de l'enseignant, puis le verdict.</p>
+</section>
+<section class="block etape" id="etape-1"><h2><span class="num">Étape 1</span>L'arborescence et les spécifications</h2><div class="rubrique"><span class="label">1. L'arborescence : ouvrez votre dossier dans VS Code</span><ul><li>Présents : <code>src/</code>, <code>config/</code>, <code>tests/</code>, <code>docs/</code>, <code>sql/</code>, <code>data/</code>, <code>README.md</code>, <code>CLAUDE.md</code> (ou <code>AGENTS.md</code>), <code>BACKLOG.md</code>, <code>CADRAGE.md</code>, <code>.gitignore</code>, <code>.env</code>.</li><li>Chaque dossier a un rôle clair : pouvez-vous dire, pour chacun, ce qu'il contiendra ?</li></ul></div><div class="rubrique"><span class="label">2. Les fichiers à regarder</span><ul><li><b>CADRAGE.md</b> : les sections 1 à 6 ne sont pas modifiées ; seules les sections 7 à 9 sont remplies par l'équipe.</li><li><b>CLAUDE.md</b> (ou AGENTS.md) contient : le besoin, les sources, les règles et le hors périmètre du cadrage (pas de cryptoactifs, pas d'agent), les tables, et la règle de mise à jour du cadrage et du backlog.</li><li><b>BACKLOG.md</b> contient : une tâche par ligne (identifiant, étape, statut, critère de « fait »), au moins une tâche par étape du guide, des statuts à jour.</li><li><b>README.md</b> contient : les prérequis, la création de la base, la copie de <code>.env</code>, l'installation et le lancement des tests, avec des commandes PowerShell. Quelqu'un d'autre a réussi à installer le projet en le suivant.</li></ul></div><div class="rubrique"><span class="label">Exemple : votre BACKLOG.md à la fin de l'étape 1</span><p>Une tâche au moins par étape du guide. Seule l'étape 1 est faite.</p><pre class="cmd">| ID    | Étape | Tâche                                              | Statut  | Critère de « fait »                          |
+|-------|-------|----------------------------------------------------|---------|----------------------------------------------|
+| MA-01 | 1     | Arborescence, environnement Python, README, CLAUDE | Fait    | pytest passe ; README suivi par un autre     |
+| MA-02 | 2     | yfinance et BCE : essai et docs/sources.md         | À faire | Sources décrites, cours vérifié              |
+| MA-03 | 3     | config/actifs.yaml (SBF 120, indices, ETF, taux)   | À faire | 142 actifs, codes vérifiés par l'ISIN        |
+| MA-04 | 4     | Tables actifs, prix, operations, series_bce        | À faire | Tables visibles dans pgAdmin                 |
+| MA-05 | 5     | Prix, dividendes et divisions (5 ans)              | À faire | Chaque actif a son historique                |
+| MA-06 | 6     | Devises et taux de la BCE                          | À faire | 11 séries en base                            |
+| MA-07 | 7     | Contrôle de qualité                                | À faire | Anomalies listées, 3 expliquées              |
+| MA-08 | 8     | Journal CSV et bilan de chaque passage             | À faire | Le journal s'ouvre dans Excel                |</pre></div><div class="rubrique"><span class="label">3. Avec des commandes, depuis votre dossier (PowerShell)</span><pre class="cmd">.venv\Scripts\python -m pytest</pre><p>La dernière ligne affiche par exemple <code>1 passed</code> (en vert) : au moins un test a été lancé, et aucun n'affiche <code>failed</code> (échec) ni <code>error</code> (erreur).</p><pre class="cmd">Select-String -Path .gitignore -Pattern "\.env|\.venv"</pre><p><code>.env</code> et <code>.venv</code> sont exclus de Git.</p><pre class="cmd">Get-ChildItem -Recurse -Include *.py,*.yaml | Where-Object FullName -notmatch '\\.venv\\' |
+  Select-String -Pattern 'password\s*=|mot_de_passe\s*='</pre><p>Aucun résultat : pas de mot de passe écrit dans le code.</p></div><div class="rubrique"><span class="label">4. À l'oral</span><p>« À quoi sert un environnement virtuel ? »</p></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si <code>pytest</code> passe, si <code>.env</code> est exclu de Git, si le cadrage est dans le projet et si le README a été suivi avec succès par quelqu'un d'autre. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-2"><h2><span class="num">Étape 2</span>Connaître ses sources</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li><b>docs/sources.md</b> décrit yfinance, l'API de la BCE et Euronext : ce qu'elles donnent, officielles ou non, avec ou sans clé, leurs limites.</li><li><b>CADRAGE.md</b>, section 7 : les sources retenues, et pourquoi.</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Ouvrez dans votre navigateur le dernier taux EUR/USD de la BCE :</p><pre class="cmd">https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata</pre><p>Comparez avec le taux noté dans <code>docs/sources.md</code> ou dans votre base. Puis comparez le dernier cours de TotalEnergies (<code>TTE.PA</code>) avec un site de Bourse : le même, à la même date.</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« yfinance est-elle une API officielle ? Quels risques ? » ou « Que signifient les suffixes .PA, .AS, .BR ? ».</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li><code>docs/sources.md</code> décrit aussi les sources écartées ou de secours : Stooq (bloqué par une protection anti-robots), Twelve Data (environ 800 requêtes par jour, source de secours recommandée), Alpha Vantage (environ 25 requêtes par jour).</li><li>Le 20/11/2026, TotalEnergies a clôturé à 78,19 € ; avec le taux de la BCE du jour, cela fait 85,93 $.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si les sources sont décrites avec leurs limites, et si le cours et le taux vérifiés à la main correspondent. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-3"><h2><span class="num">Étape 3</span>La liste des actifs</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li><b>config/actifs.yaml</b> : 120 actions (nom, ISIN, place, code yfinance), 6 indices, 5 ETF, 4 devises et 7 taux, soit 142 actifs.</li><li>La composition d'Euronext utilisée, datée (par exemple <code>data/sbf120_euronext_2026-11-20.csv</code>).</li><li><b>CADRAGE.md</b>, section 7 : la date de la composition, et les codes corrigés à la main.</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Pour trois actions au hasard, cherchez leur ISIN sur le site d'Euronext : le nom et la place correspondent. Le suffixe du code yfinance correspond à la place : <code>.PA</code> pour Paris, <code>.AS</code> pour Amsterdam, <code>.BR</code> pour Bruxelles.</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Qu'est-ce qu'un ISIN ? Pourquoi est-il plus fiable que le nom pour retrouver une action ? » ou « Quel indice réplique chacun de vos ETF ? ».</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>Composition d'Euronext du 20/11/2026, récupérée en imprimant la page en PDF.</li><li>Codes retrouvés par l'ISIN ; Stellantis corrigé à la main : yfinance proposait la Bourse de Milan, le code retenu est <code>STLAP.PA</code> (Paris).</li><li>Un test automatique vérifie que chaque code correspond à sa place de cotation.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si les 142 actifs sont dans la configuration, chaque action avec son ISIN et un code vérifié, et si la composition est datée. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-4"><h2><span class="num">Étape 4</span>La base de données</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li><b>sql/schema.sql</b> crée <code>actifs</code> (le référentiel), <code>prix</code> (une ligne par actif et par jour), <code>operations</code> (dividendes et divisions) et <code>series_bce</code> (une valeur par série et par jour).</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même dans pgAdmin</span><p>Les 4 tables existent. Dans pgAdmin, base de votre projet, <i>Query Tool</i> :</p><pre class="cmd">SELECT conrelid::regclass AS table_, pg_get_constraintdef(oid)
+FROM pg_constraint
+WHERE contype IN ('p', 'u', 'f') AND connamespace = 'public'::regnamespace
+ORDER BY 1;</pre><p>La clé primaire de <code>prix</code> est <code>(code, date)</code>, et <code>prix</code>, <code>operations</code> et <code>series_bce</code> ont une clé étrangère vers <code>actifs</code>.</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Pourquoi la clé primaire de <code>prix</code> est-elle le couple (actif, date) ? »</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>Clés primaires : <code>actifs (code)</code>, <code>prix (code, date)</code>, <code>operations (code, date, type)</code>, <code>series_bce (code, date)</code>.</li><li>Les devises et les taux sont aussi dans <code>actifs</code> (leur code est celui de la série de la BCE) : c'est ce qui permet la clé étrangère de <code>series_bce</code>.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si les 4 tables existent avec leurs clés primaires et leurs clés étrangères vers <code>actifs</code>. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-5"><h2><span class="num">Étape 5</span>Les prix des actions, indices et ETF</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li>Le code qui télécharge par paquets, avec une pause entre deux paquets : la taille du paquet et la pause sont dans la configuration.</li><li>La période : 5 ans au premier passage, puis depuis la dernière date en base moins quelques jours (aussi dans la configuration).</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Dans pgAdmin, base de votre projet, <i>Query Tool</i> :</p><pre class="cmd">SELECT code, count(*), min(date), max(date)
+FROM prix GROUP BY code ORDER BY count(*) LIMIT 10;
+
+SELECT type, count(*) FROM operations GROUP BY type;</pre><p>Pour chaque actif qui a peu de jours, trouvez pourquoi (entrée en Bourse récente, historique de Yahoo incomplet…). Relancez le programme : le nombre de prix n'augmente que des jours nouveaux.</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Qu'est-ce que la clôture ajustée ? » ou « Pourquoi reprendre quelques jours en arrière à chaque mise à jour ? ».</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>164 618 prix pour 131 actifs sur 5 ans ; 635 opérations (626 dividendes, 9 divisions).</li><li>Les actifs qui ont le moins de jours : l'indice SBF 120 (<code>^SBF120</code>, 1 seul jour chez Yahoo), Exosens (629 jours, en Bourse depuis juin 2024), Pluxee (717 jours, depuis février 2024), Unibail-Rodamco-Westfield (922 jours, historique de Yahoo depuis avril 2023 seulement).</li><li>Le second passage (incrémental) a reçu 651 prix, sans doublon.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si chaque actif a son historique (ou une explication s'il est court), et si un second passage ne met à jour que les derniers jours. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-6"><h2><span class="num">Étape 6</span>Les devises et les taux</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li>Le code qui lit les 11 séries de la BCE de <code>config/actifs.yaml</code> : 4 taux de change, la courbe des taux (3 mois à 30 ans) et l'€STR.</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Dans pgAdmin, base de votre projet, <i>Query Tool</i> :</p><pre class="cmd">SELECT code, count(*), min(date), max(date) FROM series_bce GROUP BY code;
+
+SELECT p.date, p.cloture, p.cloture * b.valeur AS cours_usd
+FROM prix p JOIN series_bce b ON b.date = p.date AND b.code = 'EXR/D.USD.EUR.SP00.A'
+WHERE p.code = 'TTE.PA' ORDER BY p.date DESC LIMIT 10;</pre><p>Les 11 séries sont là, avec à peu près le même nombre de jours. La conversion en dollars donne un résultat plausible.</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Qu'est-ce que l'€STR ? » ou « Que signifie un taux à 10 ans plus élevé qu'un taux à 3 mois ? ».</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>14 050 valeurs : environ 1 279 jours pour les taux de change et l'€STR, 1 276 pour la courbe des taux.</li><li>Une série de la BCE n'a qu'une valeur par jour : le taux de référence du jour, sans volume.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si les 11 séries sont en base et si la conversion en dollars fonctionne. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-7"><h2><span class="num">Étape 7</span>Le contrôle de qualité</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li>Le code du contrôle : actifs sans données, cotations en retard, actifs avec beaucoup moins de jours, variations de plus de 30 % sur la clôture ajustée. Les seuils sont dans la configuration.</li><li><b>docs/bilan_marche.md</b> : le tableau des anomalies. <b>CADRAGE.md</b>, section 7 : ce que vous faites des anomalies.</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Choisissez trois anomalies du bilan et cherchez leur cause sur un site d'information financière. Classez chacune : <b>événement réel</b>, <b>erreur de la source</b> ou <b>historique court</b>. Vérifiez que rien n'a été corrigé dans la base : le prix suspect y est toujours.</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Pourquoi signaler une anomalie plutôt que la corriger ? » ou « Comment distinguer une vraie chute de cours d'une erreur de la source ? ».</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>58 anomalies, en trois familles :</li><li><b>événements réels</b> : Abivax +510 % le 23/07/2025 (résultats d'essai clinique), Vivendi −78 % le 09/12/2024 (scission en quatre sociétés) ;</li><li><b>erreur de la source</b> : Atos passe de 48,53 € à 4 187 € le 12/11/2024, car Yahoo a corrigé différemment les cours d'avant et d'après cette date (regroupement de 10 000 actions pour 1 en 2025) ;</li><li><b>historiques courts</b> : Exosens, Pluxee, Unibail-Rodamco-Westfield, l'indice SBF 120.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si les anomalies sont listées dans le bilan, si l'équipe en explique au moins trois, et si rien n'est corrigé automatiquement. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-8"><h2><span class="num">Étape 8</span>Rendre compte de chaque passage</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li><b>journal/journal_marche.csv</b> : une ligne par passage (date, prix reçus, valeurs de la BCE reçues, anomalies, totaux).</li><li><b>docs/bilan_marche.md</b> : une section par passage, la plus récente en haut, avec le tableau des anomalies.</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Ouvrez le journal dans Excel et le bilan dans VS Code (aperçu : <code>Ctrl+Maj+V</code>). Chaque colonne du journal a un titre. Comparez les totaux avec la base :</p><pre class="cmd">SELECT (SELECT count(*) FROM actifs)     AS actifs,
+       (SELECT count(*) FROM prix)       AS prix,
+       (SELECT count(*) FROM operations) AS operations,
+       (SELECT count(*) FROM series_bce) AS series_bce;</pre></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Pourquoi garder la trace de chaque passage ? »</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>Premier passage : <code>164618 ; 14050 ; 58</code> (prix, valeurs de la BCE, anomalies). Second passage : <code>651 ; 48 ; 58</code>. Les totaux en base sont restés 164 618 et 14 050 : les jours reçus étaient déjà en base.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p><b>Fait</b> si le journal s'ouvre dans Excel avec un titre par colonne, si le bilan garde tous les passages et si les chiffres correspondent à la base. Sinon : <b>à reprendre</b>.</p></div></section>
+<section class="block etape" id="etape-9"><h2><span class="num">Étape 9</span>Pour aller plus loin : une deuxième source</h2><div class="rubrique"><span class="label">1. Les fichiers à regarder</span><ul><li>La clé de Twelve Data (ou d'Alpha Vantage) est dans <code>.env</code>, pas dans le code.</li><li>Le script de comparaison, et son résultat : pour chaque cas douteux, l'écart entre yfinance et la seconde source.</li><li><b>CADRAGE.md</b>, section 7 : la source de secours retenue, et ses limites.</li></ul></div><div class="rubrique"><span class="label">2. Vérifiez vous-même</span><p>Pour un cas douteux (Atos, par exemple), comparez à la main les deux sources à une même date : l'écart annoncé par le script est-il le bon ?</p></div><div class="rubrique"><span class="label">3. À l'oral</span><p>« Que conclure si les deux sources donnent le même cours ? Et si elles diffèrent ? »</p></div><div class="rubrique"><span class="label">Exemples tirés du projet de l'enseignant</span><ul><li>Pas encore réalisé : c'est le « reste à faire » de la séance 2. <code>docs/sources.md</code> recommande Twelve Data (environ 800 requêtes par jour), Alpha Vantage étant limité à environ 25.</li></ul></div><div class="rubrique"><span class="label">Verdict</span><p>Étape facultative. <b>Faite</b> si, pour chaque cas douteux, on sait si la seconde source confirme ou non le cours de yfinance.</p></div></section>
+</div>
+</main>
+</body>
+</html>

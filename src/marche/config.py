@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from .isin import isin_valide
+
 TYPES_VALIDES = {"action", "indice", "etf", "devise", "taux"}
 TYPES_PRIX = {"action", "indice", "etf"}
 TYPES_BCE = {"devise", "taux"}
@@ -20,13 +22,13 @@ class ErreurConfig(Exception):
 @dataclass(frozen=True)
 class Parametres:
     historique_premier_passage_jours: int = 1825
+    historique_court_jours: int = 1460
     reprise_jours: int = 5
     taille_lot: int = 45
     pause_entre_lots_s: float = 0.5
     tentatives: int = 3
     seuil_variation_pct: float = 30.0
     retard_max_jours: int = 3
-    couverture_min_pct: float = 50.0
     prix_fige_jours: int = 3
 
 
@@ -90,6 +92,7 @@ def _lire_section(brut: dict, cle: str, type_actif: str, source: str, erreurs: l
 
 
 def charger_config(chemin: str | Path = "config/actifs.yaml") -> Config:
+    """Charge le YAML, contrôle les actifs et applique les réglages connus."""
     chemin = Path(chemin)
     if not chemin.exists():
         raise ErreurConfig(f"Configuration introuvable : {chemin}")
@@ -125,13 +128,28 @@ def charger_config(chemin: str | Path = "config/actifs.yaml") -> Config:
             erreurs.append(f"{actif.code} : une action doit avoir un ISIN")
         if actif.type == "action" and actif.isin and len(actif.isin) != 12:
             erreurs.append(f"{actif.code} : ISIN de longueur invalide {actif.isin}")
+        if actif.type == "action" and actif.isin and not isin_valide(actif.isin):
+            erreurs.append(f"{actif.code} : clé de contrôle ISIN invalide {actif.isin}")
+        if actif.type == "action" and not actif.place:
+            erreurs.append(f"{actif.code} : une action doit avoir une place")
         if actif.place and actif.place not in PLACES_CONNUES:
             erreurs.append(f"{actif.code} : place inconnue {actif.place}")
 
     if not actifs:
         erreurs.append("aucun actif dans la configuration")
+
+    parametres_lus = brut.get("parametres") or {}
+    if not isinstance(parametres_lus, dict):
+        erreurs.append("parametres : dictionnaire attendu")
+        parametres_lus = {}
+    inconnus = sorted(set(parametres_lus) - set(Parametres.__dataclass_fields__))
+    if inconnus:
+        erreurs.append(f"parametres inconnus : {', '.join(inconnus)}")
+
     if erreurs:
         raise ErreurConfig("Configuration invalide :\n  - " + "\n  - ".join(erreurs))
 
-    parametres_bruts = {cle: valeur for cle, valeur in (brut.get("parametres") or {}).items() if cle in Parametres.__dataclass_fields__}
+    parametres_bruts = {
+        cle: valeur for cle, valeur in parametres_lus.items() if cle in Parametres.__dataclass_fields__
+    }
     return Config(parametres=Parametres(**parametres_bruts), actifs=actifs, chemin=chemin)

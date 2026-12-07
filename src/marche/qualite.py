@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import statistics
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -46,6 +45,7 @@ class Anomalie:
 
 
 def charger_causes(chemin: str | Path = "config/anomalies_connues.yaml") -> dict[str, dict]:
+    """Charge les causes documentées ; un fichier absent ne bloque rien."""
     chemin = Path(chemin)
     if not chemin.exists():
         return {}
@@ -53,7 +53,12 @@ def charger_causes(chemin: str | Path = "config/anomalies_connues.yaml") -> dict
     return contenu if isinstance(contenu, dict) else {}
 
 
-def _cause(code: str, jour: date | None, causes: dict[str, dict], code_par_defaut: bool = True) -> tuple[str | None, str]:
+def _cause(
+    code: str,
+    jour: date | None,
+    causes: dict[str, dict],
+    code_par_defaut: bool = True,
+) -> tuple[str | None, str]:
     """Cherche une cause datée (CODE|AAAA-MM-JJ), puis une cause générale."""
     if jour is not None:
         entree = causes.get(f"{code}|{jour.isoformat()}") or {}
@@ -70,6 +75,10 @@ def _jours(nombre: int) -> str:
 
 
 def detecter(conn, config: Config, causes: dict[str, dict] | None = None) -> list[Anomalie]:
+    """Applique les cinq règles et renvoie les anomalies triées.
+
+    Lecture seule : aucune ligne de prix n'est modifiée.
+    """
     causes = causes or {}
     parametres = config.parametres
     statistiques = db.statistiques_prix(conn)
@@ -77,13 +86,21 @@ def detecter(conn, config: Config, causes: dict[str, dict] | None = None) -> lis
 
     avec_donnees = [ligne for ligne in statistiques if ligne[3] > 0]
     dernier_global = max((ligne[5] for ligne in avec_donnees), default=None)
-    mediane = statistics.median([ligne[3] for ligne in avec_donnees]) if avec_donnees else 0
 
     for code, nom, _type, nombre, debut, fin in statistiques:
         cause, classement = _cause(code, None, causes)
         if nombre == 0:
             anomalies.append(
-                Anomalie(code, nom, None, "actif_sans_donnees", "0 ligne", "Aucune donnée sur la fenêtre demandée.", cause, classement)
+                Anomalie(
+                    code,
+                    nom,
+                    None,
+                    "actif_sans_donnees",
+                    "0 ligne",
+                    "Aucune donnée sur la fenêtre demandée.",
+                    cause,
+                    classement,
+                )
             )
             continue
         if dernier_global and fin and (dernier_global - fin).days > parametres.retard_max_jours:
@@ -99,15 +116,19 @@ def detecter(conn, config: Config, causes: dict[str, dict] | None = None) -> lis
                     classement,
                 )
             )
-        if mediane and nombre < mediane * parametres.couverture_min_pct / 100:
+        if debut is None or fin is None:
+            continue
+        etendue = (fin - debut).days
+        if etendue < parametres.historique_court_jours:
             anomalies.append(
                 Anomalie(
                     code,
                     nom,
                     debut,
                     "historique_court",
-                    _jours(nombre),
-                    f"{_jours(nombre)}, médiane des actifs {mediane:.0f}.",
+                    _jours(etendue),
+                    f"Du {debut} au {fin} : {_jours(etendue)}, "
+                    f"seuil {parametres.historique_court_jours} jours.",
                     cause,
                     classement,
                 )
@@ -148,4 +169,8 @@ def detecter(conn, config: Config, causes: dict[str, dict] | None = None) -> lis
             )
         )
 
-    return sorted(anomalies, key=lambda a: (ORDRE_REGLES.index(a.regle) if a.regle in ORDRE_REGLES else 99, a.code, a.date or date.min))
+    def cle_tri(anomalie: Anomalie):
+        ordre = ORDRE_REGLES.index(anomalie.regle) if anomalie.regle in ORDRE_REGLES else 99
+        return ordre, anomalie.code, anomalie.date or date.min
+
+    return sorted(anomalies, key=cle_tri)

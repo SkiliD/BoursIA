@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 
 from marche import db
-from marche.config import Actif
+from marche.config import Actif, Config
 from marche.qualite import detecter
 
 ACTIF_A = Actif(code="A.PA", nom="A", type="action", devise="EUR", source="yfinance", isin="FR0000120271", place="XPAR")
@@ -53,6 +54,20 @@ def test_la_cause_datee_est_reprise(conn, config):
     forte = [anomalie for anomalie in anomalies if anomalie.regle == "variation_forte"][0]
     assert forte.cause == "Cas documenté"
     assert forte.classement == "événement réel"
+
+
+def test_historique_court_utilise_un_seuil_absolu(conn, config):
+    db.upsert_actifs(conn, [ACTIF_A, ACTIF_B])
+    _inserer(conn, "A.PA", [100] * 5, [1000] * 5)    # 4 jours d'étendue
+    _inserer(conn, "B.PA", [100] * 12, [1000] * 12)  # 11 jours d'étendue
+    seuil_court = Config(
+        parametres=replace(config.parametres, historique_court_jours=10),
+        actifs=config.actifs,
+        chemin=config.chemin,
+    )
+    anomalies = detecter(conn, seuil_court)
+    codes = {anomalie.code for anomalie in anomalies if anomalie.regle == "historique_court"}
+    assert codes == {"A.PA"}
 
 
 def test_une_cause_generale_n_annote_pas_une_variation(conn, config):

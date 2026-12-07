@@ -1,6 +1,6 @@
 # Contrôle indépendant des cours — Euronext
 
-Le 29/11/2026, les valeurs de yfinance ont été confrontées à la page officielle Euronext du titre. Ce contrôle complète l'étape 9 (Twelve Data), qui reste conditionnée à une clé gratuite.
+Le 29/11/2026, les valeurs de yfinance ont été confrontées à la page officielle Euronext du titre. Ce contrôle complète l'étape 9 (Twelve Data ou Alpha Vantage), qui reste conditionnée à une clé gratuite.
 
 | Actif | Date | yfinance | Euronext | Écart | Verdict |
 |---|---|---|---:|---:|---|
@@ -22,11 +22,13 @@ Le 29/11/2026, les valeurs de yfinance ont été confrontées à la page officie
 
 ## Reste à faire (étape 9)
 
-- Créer une clé gratuite Twelve Data, la placer dans `.env` (`TWELVE_DATA_API_KEY`), puis lancer :
+- Créer une clé Alpha Vantage (25 requêtes par jour), la placer dans `.env` (`ALPHA_VANTAGE_API_KEY`), puis lancer :
 
 ```bash
-python tools/comparer_sources.py
+python tools/comparer_sources.py --source alphavantage
 ```
 
-- Vérifier que l'offre gratuite couvre Euronext Paris ; sinon Alpha Vantage.
-- Le script compare Atos (12/11/2024), Stellantis (27/11/2026) et le SBF 120 (27/11/2026), et écrit `docs/comparaison_sources.md`.
+- Cette clé gratuite peut confirmer **Stellantis** (27/11/2026), qui est dans les 100 dernières séances, si le suffixe `.PAR` est accepté. Pour **Atos** (12/11/2024), le cours quotidien exact reste payant ; le script tente un repli hebdomadaire (`TIME_SERIES_WEEKLY`), comparé à la clôture hebdomadaire yfinance. C'est une confirmation de semaine, pas du cours exact du 12/11.
+- Le **SBF 120** est un indice payant chez Alpha Vantage et n'est pas garanti chez Twelve Data gratuit. Il est déjà confirmé par Euronext ; aucune seconde source payante n'est nécessaire pour ce point.
+- Twelve Data gratuit ne garantit pas Euronext Paris (XPAR classé Grow+). Pour Atos, il faut soit Alpha Vantage premium avec `--complet`, soit Twelve Data Grow+, soit une autre source historique.
+- Le script compare les trois cas, écrit `docs/comparaison_sources.md` et marque « indéterminé » ce que l'offre gratuite ne couvre pas. Aucune valeur n'est inventée.

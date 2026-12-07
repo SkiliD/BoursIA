@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import os
+from urllib.parse import quote
 
-import pg8000.dbapi
 import pytest
 from dotenv import load_dotenv
 
@@ -25,7 +25,7 @@ def url_test() -> str:
     parametres = db.analyser_url(base)
     nom_test = f"{parametres['database']}_test"
     try:
-        admin = pg8000.dbapi.connect(**{**parametres, "database": "postgres"})
+        admin = db.connexion(base, database="postgres")
         admin.autocommit = True
         try:
             admin.cursor().execute(f'CREATE DATABASE "{nom_test}"')
@@ -34,7 +34,12 @@ def url_test() -> str:
         admin.close()
     except Exception as exc:
         pytest.skip(f"PostgreSQL injoignable : {exc}")
-    return base.replace(f"/{parametres['database']}", f"/{nom_test}", 1)
+    utilisateur = quote(parametres["user"], safe="")
+    mot_de_passe_encode = quote(parametres["password"], safe="")
+    return (
+        f"postgresql://{utilisateur}:{mot_de_passe_encode}"
+        f"@{parametres['host']}:{parametres['port']}/{nom_test}"
+    )
 
 
 @pytest.fixture()

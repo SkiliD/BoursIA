@@ -37,7 +37,10 @@
 - Passages incrémentaux (2 et 3) : 649 prix reçus, 0 nouveau, 164 768 lignes inchangées.
 - Contrôle indépendant Euronext : SBF 120 et Stellantis concordants à 0,00 % ; Atos confirmé comme erreur de source (regroupement mal daté). Voir `docs/controle_sources.md`.
 - Les causes datées ont été appliquées au second passage (5 anomalies classées).
+- Le 07/12/2026, 52 causes datées ont été ajoutées après vérification dans la presse financière et les communiqués : 59 anomalies sur 60 sont classées, 1 reste à instruire (Inventiva, 10/10/2022). Aucun prix n'a été corrigé.
 - `AGENTS.md` retiré le 29/11/2026 à la demande : jugé inutile tel quel. `CLAUDE.md` n'a jamais existé.
+- Le 30/11/2026, `AGENTS.md` est réécrit (besoin, contrats, conventions, critères des 9 étapes, limites) et `CLAUDE.md` l'importe ; les deux ne sont plus ignorés par Git.
+- Le 07/12/2026, les écarts code/tests/cahier des charges M-27 à M-32 sont corrigés : `--verifier` en lecture seule, `prix_ecrits` limité aux nouvelles lignes, `IS DISTINCT FROM`, BCE incrémentale, `sslmode`, paramètres YAML inconnus refusés. La suite passe de 28 à 37 tests.
 
 ## 6. Vérifications faites par l'équipe (à compléter)
 

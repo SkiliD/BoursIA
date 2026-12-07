@@ -62,9 +62,45 @@ Décision : la date de composition utilisée et la correction Stellantis sont in
 
 ## 4. Source de secours (étape 9)
 
-**Twelve Data** (offre gratuite, clé à créer) : `https://twelvedata.com`. Couverture d'Euronext Paris à vérifier avant de s'appuyer dessus ; sinon **Alpha Vantage** (~25 requêtes/jour).
+Deux sources sont prévues. Limites vérifiées le 07/12/2026. Les clés se mettent dans `.env` : `TWELVE_DATA_API_KEY` et `ALPHA_VANTAGE_API_KEY`.
 
-Le script `tools/comparer_sources.py` compare yfinance et Twelve Data sur les cas douteux (Atos, Stellantis, SBF 120). Sans clé, il s'arrête avec un message explicite : aucun résultat n'est inventé.
+### Twelve Data
+
+| | |
+|---|---|
+| Offre gratuite | Basic : 8 crédits par minute, 800 par jour ; `time_series` coûte 1 crédit par symbole |
+| Euronext Paris | La place XPAR est classée **Grow+** (payante). L'offre gratuite ne garantit donc pas Atos, Stellantis ni le SBF 120 |
+| Script | envoie `symbol=ATO` et `exchange=XPAR` ; une erreur de plan est affichée telle quelle |
+
+Un essai peut donner accès à certains symboles internationaux, mais ce n'est pas une garantie et le script ne s'appuie pas dessus.
+
+### Alpha Vantage
+
+| | |
+|---|---|
+| Offre gratuite | 25 requêtes par jour |
+| Actions | `TIME_SERIES_DAILY` couvre les actions mondiales ; Paris utilise le suffixe `.PAR` (`ATO.PAR`) |
+| Historique quotidien | `outputsize=compact` = 100 dernières séances, seul mode gratuit ; `outputsize=full` est **payant** |
+| Historique hebdomadaire | `TIME_SERIES_WEEKLY` n'est pas marqué payant et couvre 25 ans ; utilisé en repli, comparé à la clôture hebdomadaire yfinance |
+| Indices | Les indices, dont le SBF 120, sont **payants** |
+
+Le suffixe `.PAR` est déduit de la table des places (MIC XPAR) ; la documentation officielle ne montre que `.LON` et `.DEX`. En cas de refus, `SYMBOL_SEARCH` permet de retrouver le code exact.
+
+### Ce que le script peut vérifier
+
+- **Stellantis (27/11/2026)** : dans les 100 dernières séances, donc accessible avec une clé Alpha Vantage gratuite si le suffixe `.PAR` est accepté.
+- **SBF 120 (27/11/2026)** : indice payant chez Alpha Vantage, non couvert par Twelve Data gratuit. Il est déjà confirmé par la page officielle Euronext (6 167,33 ; écart 0,00 %).
+- **Atos (12/11/2024)** : le cours quotidien exact est hors des 100 dernières séances. Le script tente `TIME_SERIES_WEEKLY` et compare la clôture de la semaine à celle de yfinance : c'est une confirmation hebdomadaire, pas le cours exact du 12/11. Pour le quotidien exact, il faut `--complet` avec une clé payante, Twelve Data Grow+, ou une autre source historique.
+
+### Utilisation
+
+```bash
+python tools/comparer_sources.py --source alphavantage
+python tools/comparer_sources.py --source alphavantage --complet   # clé payante
+python tools/comparer_sources.py --source twelvedata                # clé Grow+ ou essai couvrant XPAR
+```
+
+Sans clé, le script s'arrête avec le code 2 et n'écrit aucun résultat. Un cas non couvert apparaît « indéterminé », jamais avec une valeur inventée.
 
 **Déjà vérifié sans clé** : la page officielle Euronext confirme le SBF 120 (6 167,33) et Stellantis (3,58 €), à 0,00 % de Yahoo. Voir `docs/controle_sources.md`.
 

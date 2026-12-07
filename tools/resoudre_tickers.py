@@ -29,6 +29,7 @@ OVERRIDES = {
 
 
 def choisir(quotes: list[dict], place: str) -> tuple[dict | None, str]:
+    """Retient la cotation de la place Euronext, sinon celle de la même bourse."""
     suffixe = SUFFIXES.get(place, "")
     actions = [q for q in quotes if (q.get("quoteType") or "").upper() == "EQUITY"]
     sur_place = [q for q in actions if str(q.get("symbol", "")).endswith(suffixe)]
@@ -77,11 +78,23 @@ def main() -> int:
         resolution = resoudre(isin, ligne["place"])
         resultats.append({**ligne, **resolution})
         marque = "OK " if resolution["statut"] == "ok" else "!! "
-        print(f"[{index:3d}/120] {marque}{ligne['nom']:28s} {isin} -> {resolution['code']} ({resolution['statut']})", flush=True)
+        print(
+            f"[{index:3d}/120] {marque}{ligne['nom']:28s} {isin} -> "
+            f"{resolution['code']} ({resolution['statut']})",
+            flush=True,
+        )
         time.sleep(0.35)
 
     SORTIE.write_text(
-        json.dumps({"source": donnees["source"], "date": donnees["date"], "lignes": resultats}, ensure_ascii=False, indent=1),
+        json.dumps(
+            {
+                "source": donnees["source"],
+                "date": donnees["date"],
+                "lignes": resultats,
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
         encoding="utf-8",
     )
     ok = sum(1 for r in resultats if r["statut"] == "ok")

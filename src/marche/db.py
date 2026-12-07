@@ -3,38 +3,75 @@
 from __future__ import annotations
 
 import re
+import ssl
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Iterable, Iterator, Sequence
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 import pg8000.dbapi
 
 from .config import Actif
 
-LignesPrix = Iterable[tuple[str, date, float | None, float | None, float | None, float, float | None, int | None, str]]
+LignesPrix = Iterable[
+    tuple[str, date, float | None, float | None, float | None, float, float | None, int | None, str]
+]
 LignesOperation = Iterable[tuple[str, date, str, float | None, float | None]]
 LignesSerie = Iterable[tuple[str, date, float]]
 
 
 def analyser_url(url: str) -> dict:
+    """Découpe une URL PostgreSQL en paramètres pour pg8000."""
     parsed = urlparse(url)
     if parsed.scheme not in {"postgres", "postgresql"}:
         raise ValueError("DATABASE_URL doit commencer par postgresql://")
     if not parsed.hostname or not parsed.username:
         raise ValueError("DATABASE_URL doit contenir un utilisateur et un hôte.")
-    return {
+    parametres = {
         "user": unquote(parsed.username),
         "password": unquote(parsed.password or ""),
         "host": parsed.hostname,
         "port": parsed.port or 5432,
         "database": (parsed.path or "/boursia").lstrip("/") or "boursia",
     }
+    mode_ssl = parse_qs(parsed.query).get("sslmode")
+    if mode_ssl:
+        parametres["sslmode"] = mode_ssl[-1]
+    return parametres
 
 
-def connexion(url: str):
-    return pg8000.dbapi.connect(**analyser_url(url))
+def _contexte_ssl(mode: str) -> ssl.SSLContext | None:
+    """Traduit le `sslmode` PostgreSQL en contexte accepté par pg8000."""
+    if mode in {"disable", "allow", "prefer"}:
+        return None
+    if mode == "require":
+        contexte = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        contexte.check_hostname = False
+        contexte.verify_mode = ssl.CERT_NONE
+        return contexte
+    if mode == "verify-ca":
+        contexte = ssl.create_default_context()
+        contexte.check_hostname = False
+        return contexte
+    if mode == "verify-full":
+        return ssl.create_default_context()
+    raise ValueError(f"sslmode inconnu : {mode}")
+
+
+def _parametres_connexion(url: str) -> dict:
+    parametres = analyser_url(url)
+    mode_ssl = parametres.pop("sslmode", None)
+    if mode_ssl:
+        parametres["ssl_context"] = _contexte_ssl(mode_ssl)
+    return parametres
+
+
+def connexion(url: str, database: str | None = None):
+    parametres = _parametres_connexion(url)
+    if database:
+        parametres["database"] = database
+    return pg8000.dbapi.connect(**parametres)
 
 
 @contextmanager
@@ -56,15 +93,27 @@ def decouper_sql(script: str) -> list[str]:
     return [instruction.strip() for instruction in sans_commentaires.split(";") if instruction.strip()]
 
 
-def initialiser_schema(conn, chemin_sql: str | Path = "sql/001_schema.sql") -> None:
-    script = Path(chemin_sql).read_text(encoding="utf-8")
+def initialiser_schema(conn, chemin_sql: str | Path = "sql") -> None:
+    """Applique dans l'ordre les scripts SQL du dossier, ou un seul fichier."""
+    chemin = Path(chemin_sql)
+    if chemin.is_dir():
+        fichiers = sorted(chemin.glob("*.sql"))
+        if not fichiers:
+            raise FileNotFoundError(f"Aucun script SQL dans {chemin}")
+    else:
+        fichiers = [chemin]
     curseur = conn.cursor()
-    for instruction in decouper_sql(script):
-        curseur.execute(instruction)
+    for fichier in fichiers:
+        for instruction in decouper_sql(fichier.read_text(encoding="utf-8")):
+            curseur.execute(instruction)
     conn.commit()
 
 
+TAILLE_LOT_SQL = 500
+
+
 def upsert_actifs(conn, actifs: Sequence[Actif]) -> None:
+    """Insère ou met à jour le référentiel des actifs."""
     curseur = conn.cursor()
     lignes = [(a.code, a.isin, a.nom, a.type, a.place, a.devise, a.source, a.a_verifier) for a in actifs]
     for lot in _lots(lignes, TAILLE_LOT_SQL):
@@ -87,10 +136,8 @@ def upsert_actifs(conn, actifs: Sequence[Actif]) -> None:
     conn.commit()
 
 
-TAILLE_LOT_SQL = 500
-
-
 def _lots(lignes: Iterable[tuple], taille: int) -> Iterator[list[tuple]]:
+    """Découpe un itérable en paquets de `taille` lignes."""
     lot: list[tuple] = []
     for ligne in lignes:
         lot.append(tuple(ligne))
@@ -102,10 +149,9 @@ def _lots(lignes: Iterable[tuple], taille: int) -> Iterator[list[tuple]]:
 
 
 def upsert_prix(conn, lignes: LignesPrix, taille_lot: int = TAILLE_LOT_SQL) -> int:
-    """Écrit les prix par requêtes multi-lignes.
+    """Écrit les prix par paquets de 500 lignes.
 
-    `executemany` envoie une requête par ligne (~3,9 ms/ligne sur une base Docker) ;
-    une requête `VALUES` de 500 lignes coûte ~0,08 ms/ligne (mesuré, facteur ~48).
+    Environ 0,08 ms par ligne, contre 3,9 ms avec `executemany` sur la base de test.
     """
     curseur = conn.cursor()
     total = 0
@@ -124,10 +170,18 @@ def upsert_prix(conn, lignes: LignesPrix, taille_lot: int = TAILLE_LOT_SQL) -> i
                 volume = EXCLUDED.volume,
                 source = EXCLUDED.source,
                 collecte_le = now()
+            WHERE prix.ouverture IS DISTINCT FROM EXCLUDED.ouverture
+               OR prix.haut IS DISTINCT FROM EXCLUDED.haut
+               OR prix.bas IS DISTINCT FROM EXCLUDED.bas
+               OR prix.cloture IS DISTINCT FROM EXCLUDED.cloture
+               OR prix.cloture_ajustee IS DISTINCT FROM EXCLUDED.cloture_ajustee
+               OR prix.volume IS DISTINCT FROM EXCLUDED.volume
+               OR prix.source IS DISTINCT FROM EXCLUDED.source
+            RETURNING (xmax = 0)
             """,
             [valeur for ligne in lot for valeur in ligne],
         )
-        total += len(lot)
+        total += sum(1 for (insere,) in curseur.fetchall() if insere)
     conn.commit()
     return total
 
@@ -153,7 +207,7 @@ def upsert_operations(conn, lignes: LignesOperation) -> int:
 
 
 def upsert_series(conn, lignes: LignesSerie, taille_lot: int = TAILLE_LOT_SQL) -> int:
-    """Écrit les séries BCE par requêtes multi-lignes (même raison que `upsert_prix`)."""
+    """Écrit les séries BCE par paquets de 500 lignes, comme `upsert_prix`."""
     curseur = conn.cursor()
     total = 0
     for lot in _lots(lignes, taille_lot):
@@ -176,6 +230,7 @@ def _placeholders(valeurs: Sequence) -> str:
 
 
 def dernieres_dates(conn, codes: Sequence[str]) -> dict[str, date]:
+    """Dernière date connue en base pour chaque code demandé."""
     if not codes:
         return {}
     curseur = conn.cursor()
@@ -186,7 +241,20 @@ def dernieres_dates(conn, codes: Sequence[str]) -> dict[str, date]:
     return {code: jour for code, jour in curseur.fetchall()}
 
 
+def dernieres_dates_series(conn, codes: Sequence[str]) -> dict[str, date]:
+    """Dernière date connue en base pour chaque série BCE demandée."""
+    if not codes:
+        return {}
+    curseur = conn.cursor()
+    curseur.execute(
+        f"SELECT code, max(date) FROM series_bce WHERE code IN ({_placeholders(codes)}) GROUP BY code",
+        list(codes),
+    )
+    return {code: jour for code, jour in curseur.fetchall()}
+
+
 def compter(conn, table: str) -> int:
+    """Compte les lignes d'une table autorisée."""
     if table not in {"prix", "operations", "series_bce", "actifs"}:
         raise ValueError("Table non autorisée.")
     curseur = conn.cursor()
@@ -257,6 +325,8 @@ def prix_figes(conn, jours: int) -> list[tuple[str, date, int]]:
         if code != code_courant:
             clore()
             code_courant = code
+        # Même clôture et moins de 4 jours d'écart : on reste dans la même suite
+        # (le week-end ne doit pas couper un prix figé).
         if len(suite) == 1 or (suite and suite[-1][1] == float(cloture) and (jour - suite[-1][0]).days <= 4):
             suite.append((jour, float(cloture)))
         else:

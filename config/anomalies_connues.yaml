@@ -2,6 +2,10 @@
 # Clé datée : "CODE|AAAA-MM-JJ" pour un événement précis.
 # Clé simple : "CODE" pour un historique structurellement court.
 # Ce fichier ne corrige rien : il annote le bilan.
+#
+# Seuil d'historique court : étendue calendaire < 1 460 jours (4 ans), paramètre
+# historique_court_jours. Au 07/12/2026 : SBF 120 0 jour, Exens 913, Pluxee 1 040,
+# URW 1 333. Les causes ci-dessous s'appliquent à ces quatre actifs.
 
 "ABVX.PA|2025-07-23":
   cause: "Abivax +510 % : résultats d'un essai clinique (événement réel documenté dans le cadrage)."
@@ -34,3 +38,215 @@
 "PLX.PA":
   cause: "Pluxee : entrée en Bourse en 2024 (cadrage)."
   classement: "historique court"
+
+# Causes datées ajoutées le 07/12/2026 après vérification dans la presse
+# financière et les communiqués de société. Elles annotent le bilan ; aucun prix
+# n'est modifié.
+
+"ABVX.PA|2026-06-02":
+  cause: "Abivax -43,6 % : résultats de phase 3 ABTECT avec des cas de cancers chez des patients traités (Reuters, 02/06/2026)."
+  classement: "événement réel"
+
+"ABVX.PA|2026-06-30":
+  cause: "Abivax +38,7 % : données de sécurité du volet 2 d'ABTECT, jugées rassurantes (communiqué du 29/06/2026)."
+  classement: "événement réel"
+
+"AF.PA|2025-03-06":
+  cause: "Air France-KLM +33,0 % : résultats du quatrième trimestre et perspectives 2025 bien accueillis (communiqué, 06/03/2025)."
+  classement: "événement réel"
+
+"ALO.PA|2023-10-05":
+  cause: "Alstom -37,6 % : avertissement sur le flux de trésorerie disponible 2023-2024 (Reuters, 05/10/2023)."
+  classement: "événement réel"
+
+"ATO.PA|2024-06-19":
+  cause: "Atos +51,6 % : rachats de positions à découvert dans la continuité de l'offre de l'État et du choix d'Onepoint (Zonebourse, 19/06/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-06-21":
+  cause: "Atos -32,6 % : rappel de la dilution massive liée au financement intérimaire de la restructuration (communiqué du 20/06/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-11-14":
+  cause: "Atos -36,4 % : poursuite de la dilution après le détachement du DPS de l'augmentation de capital lancée le 08/11/2024."
+  classement: "événement réel"
+
+"ATO.PA|2024-11-25":
+  cause: "Atos +98,8 % : offre non engageante de l'État sur Advanced Computing et entrée en négociations exclusives (communiqué, 25/11/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-11-26":
+  cause: "Atos +81,4 % : poursuite du short squeeze déclenché par l'offre de l'État (Option Finance, 26/11/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-11-27":
+  cause: "Atos +80,0 % : amplification de la même vague spéculative, sans nouvelle annonce (Investir, 28/11/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-12-03":
+  cause: "Atos -32,7 % : résultats de l'augmentation de capital et rappel de la dilution à venir (communiqué du 02/12/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-12-04":
+  cause: "Atos -31,5 % : poursuite de la correction vers la valeur post-dilution (Zonebourse, 04/12/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-12-05":
+  cause: "Atos -47,6 % : même dynamique de dilution, avec un objectif de cours ramené à 1 centime (Zonebourse, 05/12/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-12-06":
+  cause: "Atos -98,5 % : correction anticipée de l'arrivée d'environ 64 milliards de titres (BFM Bourse, 06/12/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-12-12":
+  cause: "Atos +52,9 % : rebond spéculatif après le lancement des augmentations de capital réservées aux créanciers (communiqué, 12/12/2024)."
+  classement: "événement réel"
+
+"ATO.PA|2024-12-18":
+  cause: "Atos : aucune variation de marché vérifiable ce jour-là ; les niveaux 16 à 21 EUR sont une erreur d'échelle, le titre cotait environ 0,002 EUR."
+  classement: "erreur de source"
+
+"CLARI.PA|2024-06-06":
+  cause: "Clariane -41,5 % : réaction à l'annonce, le 05/06/2024, des opérations d'augmentation de capital destinées à renforcer sa structure financière."
+  classement: "événement réel"
+
+"CLARI.PA|2026-11-24":
+  cause: "Clariane +35,3 % : OPA amicale de HLD Europe à 4,60 EUR par action, avec une prime de 38 % (BFM Bourse, 24/11/2026)."
+  classement: "événement réel"
+
+"DBV.PA|2021-12-21":
+  cause: "DBV Technologies -37,7 % : nouveau schéma d'essai de phase 3 et retrait de la demande européenne pour Viaskin Peanut (communiqué du 20/12/2021)."
+  classement: "événement réel"
+
+"DBV.PA|2024-10-23":
+  cause: "DBV Technologies +34,2 % : voie d'approbation accélérée acceptée par la FDA et avis scientifique de l'EMA (communiqué du 22/10/2024)."
+  classement: "événement réel"
+
+"DBV.PA|2025-01-09":
+  cause: "DBV Technologies +53,3 % : résultats positifs à 36 mois de l'extension ouverte EPITOPE (communiqué du 08/01/2025)."
+  classement: "événement réel"
+
+"DBV.PA|2025-03-28":
+  cause: "DBV Technologies +38,3 % : financement pouvant atteindre 306,9 M$ pour Viaskin Peanut (communiqué du 27/03/2025)."
+  classement: "événement réel"
+
+"EMEIS.PA|2022-10-26":
+  cause: "Emeis -33,3 % : reprise de cotation après l'ouverture d'une conciliation et l'annonce de dépréciations (communiqué Orpea, 26/10/2022)."
+  classement: "événement réel"
+
+"EMEIS.PA|2023-02-02":
+  cause: "Emeis -32,3 % : accord avec la CDC convertissant 3,8 Md€ de dette et diluant fortement les actionnaires (presse, 02/02/2023)."
+  classement: "événement réel"
+
+"EMEIS.PA|2023-02-10":
+  cause: "Emeis +50,0 % : rebond spéculatif sans annonce de la société, sur un titre très volatil après le plan du 1er février."
+  classement: "événement réel"
+
+"EMEIS.PA|2023-11-09":
+  cause: "Emeis +43,7 % : la cour d'appel de Paris rejette les recours contre la dérogation AMF à l'OPA, débloquant la restructuration (communiqué, 09/11/2023)."
+  classement: "événement réel"
+
+"EMEIS.PA|2023-11-14":
+  cause: "Emeis +690,3 % : détachement du DPS de l'augmentation de capital de 3,9 Md€, avec un cours recoté à 0,482 EUR ; l'échelle Yahoo est 1 000 fois trop élevée."
+  classement: "événement réel"
+
+"EMEIS.PA|2023-11-30":
+  cause: "Emeis -91,9 % : résultats de l'augmentation de capital de 3,9 Md€ et dilution massive ; l'échelle Yahoo est 1 000 fois trop élevée."
+  classement: "événement réel"
+
+"ERA.PA|2026-11-09":
+  cause: "Eramet : le cours 25,80 EUR n'est pas confirmé par la cotation du 09/11/2026 (37,14 EUR) ; la baisse réelle suit l'augmentation de capital du 13/11 et le détachement du DPS du 16/11."
+  classement: "erreur de source"
+
+"ETL.PA|2025-03-03":
+  cause: "Eutelsat +68,1 % : rallye des valeurs de défense et espoir d'un rôle de OneWeb comme alternative à Starlink en Ukraine (Reuters, 03/03/2025)."
+  classement: "événement réel"
+
+"ETL.PA|2025-03-04":
+  cause: "Eutelsat +77,1 % : confirmation de discussions avec l'Union européenne pour fournir de la connectivité à l'Ukraine (Reuters, 04/03/2025)."
+  classement: "événement réel"
+
+"ETL.PA|2025-03-05":
+  cause: "Eutelsat +119,7 % : amplification de la spéculation, avec Eutelsat cité parmi les candidats au contrat italien de communications sécurisées (Reuters, 05/03/2025)."
+  classement: "événement réel"
+
+"ETL.PA|2025-03-26":
+  cause: "Eutelsat +49,6 % : la PDG évoque un possible appel d'offres italien pour un fournisseur de communications satellitaires sécurisées (Reuters, 26/03/2025)."
+  classement: "événement réel"
+
+"ETL.PA|2025-06-20":
+  cause: "Eutelsat +30,8 % : recapitalisation de 1,35 Md€ annoncée la veille, avec le soutien de l'État français (communiqué, 19/06/2025)."
+  classement: "événement réel"
+
+"GNFT.PA|2021-12-17":
+  cause: "Genfit +40,8 % : partenariat stratégique mondial avec Ipsen pour l'elafibranor, avec 120 M€ d'upfront (communiqué, 17/12/2021)."
+  classement: "événement réel"
+
+"IVA.PA|2024-10-14":
+  cause: "Inventiva +54,3 % : financement pouvant atteindre 348 M€ pour l'étude de phase 3 NATiV3 (communiqué, 14/10/2024)."
+  classement: "événement réel"
+
+"NANO.PA|2023-04-25":
+  cause: "Nanobiotix -32,5 % : résultats annuels 2022 avec perte accrue et doute sur la continuité d'exploitation (communiqué, 25/04/2023)."
+  classement: "événement réel"
+
+"NANO.PA|2023-05-05":
+  cause: "Nanobiotix +157,8 % : entrée en négociations finales avec un grand laboratoire pour NBTXR3 (communiqué, 05/05/2023)."
+  classement: "événement réel"
+
+"NANO.PA|2023-07-10":
+  cause: "Nanobiotix +39,8 % : accord de licence mondial avec Janssen pour NBTXR3 (communiqué, 10/07/2023)."
+  classement: "événement réel"
+
+"SOI.PA|2025-11-20":
+  cause: "Soitec -30,1 % : résultats semestriels en recul et perspectives jugées décevantes (communiqué, 19/11/2025)."
+  classement: "événement réel"
+
+"TEP.PA|2022-11-10":
+  cause: "Teleperformance -33,9 % : annonce d'une enquête du ministère colombien du Travail sur sa filiale locale (communiqué, 10/11/2022)."
+  classement: "événement réel"
+
+"UBI.PA|2024-10-04":
+  cause: "Ubisoft +33,5 % : presse faisant état d'un projet de rachat par Tencent et la famille Guillemot (Reuters, 04/10/2024)."
+  classement: "événement réel"
+
+"UBI.PA|2026-01-22":
+  cause: "Ubisoft -39,8 % : restructuration massive, annulation de six jeux et perspectives revues à la baisse (AFP, 22/01/2026)."
+  classement: "événement réel"
+
+"UBI.PA|2025-11-20":
+  cause: "Ubisoft : clôture identique à 6,77 EUR et volume nul pendant cinq séances ; donnée figée de la source, pas un mouvement de marché."
+  classement: "erreur de source"
+
+"VIRI.PA|2025-10-31":
+  cause: "Viridien +38,7 % : résultats du troisième trimestre en hausse et confirmation de l'objectif de cash-flow (communiqué, 31/10/2025)."
+  classement: "événement réel"
+
+"VIV.PA|2024-12-16":
+  cause: "Vivendi +43,5 % : jour de détachement de Canal+, Havas et Louis Hachette Group dans le cadre de la scission (communiqué, 16/12/2024)."
+  classement: "événement réel"
+
+"VLA.PA|2026-03-23":
+  cause: "Valneva -39,0 % : l'essai de phase 3 du vaccin contre la maladie de Lyme n'atteint pas son critère principal (communiqué Pfizer-Valneva, 23/03/2026)."
+  classement: "événement réel"
+
+"VU.PA|2023-04-27":
+  cause: "Vusion +33,9 % : contrat de déploiement avec Walmart et bons de souscription associés (communiqué, 27/04/2023)."
+  classement: "événement réel"
+
+"VU.PA|2023-06-23":
+  cause: "Vusion -58,3 % : reprise de cotation après le rapport critique du vendeur à découvert Gotham City Research (BFM Bourse, 23/06/2023)."
+  classement: "événement réel"
+
+"VU.PA|2023-07-07":
+  cause: "Vusion +31,6 % : la deuxième partie du rapport Gotham City n'apporte pas les révélations annoncées (Reuters, 07/07/2023)."
+  classement: "événement réel"
+
+"WLN.PA|2023-10-25":
+  cause: "Worldline -59,2 % : abaissement des objectifs 2023 et ralentissement de l'activité (communiqué, 25/10/2023)."
+  classement: "événement réel"
+
+"WLN.PA|2025-06-25":
+  cause: "Worldline -38,3 % : enquête médiatique alléguant le traitement de paiements douteux ou frauduleux (Reuters, 25/06/2025)."
+  classement: "événement réel"

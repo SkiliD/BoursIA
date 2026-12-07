@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import pytest
+
+from marche.config import ErreurConfig, charger_config
 from marche.isin import isin_valide
 
 
@@ -37,3 +40,26 @@ def test_parametres(config):
     assert parametres.reprise_jours == 5
     assert parametres.taille_lot > 0
     assert 0 < parametres.seuil_variation_pct < 100
+
+
+def test_un_parametre_inconnu_est_refuse(tmp_path):
+    chemin = tmp_path / "actifs.yaml"
+    chemin.write_text(
+        "parametres:\n  historique_premier_passage_jours: 1825\n  seuil_variation_pourcent: 30\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ErreurConfig, match="parametres inconnus"):
+        charger_config(chemin)
+
+
+def test_une_action_sans_place_est_refusee(tmp_path):
+    chemin = tmp_path / "actifs.yaml"
+    chemin.write_text(
+        "actions:\n"
+        "  - code: A.PA\n"
+        "    nom: Action test\n"
+        "    isin: FR0000120271\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ErreurConfig, match="place"):
+        charger_config(chemin)

@@ -1,14 +1,14 @@
-# Généré par tools/generer_config.py — ne pas éditer à la main sans raison.
+# Généré par tools/generer_config.py : ne pas éditer à la main sans raison.
 # Composition Euronext du 27/11/2026 ; 120 actions + 6 indices + 5 ETF + 4 devises + 7 taux = 142.
 parametres:
   historique_premier_passage_jours: 1825
+  historique_court_jours: 1460
   reprise_jours: 5
-  taille_lot: 15
-  pause_entre_lots_s: 1.5
+  taille_lot: 45
+  pause_entre_lots_s: 0.5
   tentatives: 3
   seuil_variation_pct: 30
   retard_max_jours: 3
-  couverture_min_pct: 50
   prix_fige_jours: 3
 actions:
 - code: ABVX.PA

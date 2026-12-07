@@ -52,13 +52,13 @@ TAUX = [
 
 PARAMETRES = {
     "historique_premier_passage_jours": 1825,  # 5 ans, règle du cadrage
-    "reprise_jours": 5,                        # reprise = dernière date - 5 jours
-    "taille_lot": 45,                        # 45 tickers par requête = 1 seul appel réseau
+    "historique_court_jours": 1460,            # 4 ans : seuil absolu d'historique court
+    "reprise_jours": 5,                        # dernière date - 5 jours
+    "taille_lot": 45,                          # 45 tickers par requête réseau
     "pause_entre_lots_s": 0.5,
     "tentatives": 3,
     "seuil_variation_pct": 30,
     "retard_max_jours": 3,
-    "couverture_min_pct": 50,
     "prix_fige_jours": 3,
 }
 
@@ -91,13 +91,16 @@ def main() -> int:
         "taux": TAUX,
     }
     SORTIE.write_text(
-        "# Généré par tools/generer_config.py — ne pas éditer à la main sans raison.\n"
+        "# Généré par tools/generer_config.py : ne pas éditer à la main sans raison.\n"
         "# Composition Euronext du 27/11/2026 ; 120 actions + 6 indices + 5 ETF + 4 devises + 7 taux = 142.\n"
         + yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=120),
         encoding="utf-8",
     )
     total = len(actions) + len(INDICES) + len(ETF) + len(DEVISES) + len(TAUX)
-    print(f"Écrit {SORTIE} : {len(actions)} actions, {len(INDICES)} indices, {len(ETF)} ETF, {len(DEVISES)} devises, {len(TAUX)} taux = {total}")
+    print(
+        f"Écrit {SORTIE} : {len(actions)} actions, {len(INDICES)} indices, "
+        f"{len(ETF)} ETF, {len(DEVISES)} devises, {len(TAUX)} taux = {total}"
+    )
     if problemes:
         print(f"{len(problemes)} action(s) non résolue(s) :")
         for probleme in problemes:

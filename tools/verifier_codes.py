@@ -7,6 +7,8 @@ from datetime import date, timedelta
 from marche.config import charger_config
 from marche.sources.yfinance_source import YFinanceSource
 
+TAILLE_LOT = 15
+
 
 def main() -> int:
     config = charger_config()
@@ -14,12 +16,12 @@ def main() -> int:
     debut = date.today() - timedelta(days=10)
     fin = date.today() + timedelta(days=1)
     vides: list[str] = []
-    for position in range(0, len(config.instruments_prix), 15):
-        lot = config.instruments_prix[position : position + 15]
+    for position in range(0, len(config.instruments_prix), TAILLE_LOT):
+        lot = config.instruments_prix[position : position + TAILLE_LOT]
         try:
             donnees = source.telecharger([actif.code for actif in lot], debut, fin)
         except Exception as exc:
-            print(f"lot {position // 15 + 1} : ERREUR {exc}")
+            print(f"lot {position // TAILLE_LOT + 1} : ERREUR {exc}")
             vides.extend(actif.code for actif in lot)
             continue
         for actif in lot:

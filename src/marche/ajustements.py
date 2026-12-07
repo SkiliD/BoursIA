@@ -1,8 +1,7 @@
 """Ajustements des prix : divisions, regroupements et dividendes.
 
-Yahoo fournit déjà une clôture ajustée. Ces fonctions servent de contrôle
-indépendant et de support aux tests : elles expliquent ce que l'ajustement
-doit produire, sans le recalculer pour la base.
+Yahoo fournit déjà la clôture ajustée. Ces fonctions servent de contrôle
+indépendant et de support aux tests, pas au calcul des lignes en base.
 """
 
 from __future__ import annotations
@@ -18,7 +17,12 @@ def facteur_division(ratio: float) -> float:
     return 1.0 / ratio
 
 
-def ajuster_division(clotures: Sequence[float], dates: Sequence[date], date_operation: date, ratio: float) -> list[float]:
+def ajuster_division(
+    clotures: Sequence[float],
+    dates: Sequence[date],
+    date_operation: date,
+    ratio: float,
+) -> list[float]:
     """Prix ajustés d'une division : tout ce qui précède la date est divisé."""
     facteur = facteur_division(ratio)
     return [prix * facteur if jour < date_operation else prix for prix, jour in zip(clotures, dates)]
@@ -31,7 +35,11 @@ def facteur_dividende(cloture_veille: float, dividende: float) -> float:
     return 1.0 - dividende / cloture_veille
 
 
-def ajuster_dividendes(clotures: Sequence[float], dates: Sequence[date], dividendes: Iterable[tuple[date, float]]) -> list[float]:
+def ajuster_dividendes(
+    clotures: Sequence[float],
+    dates: Sequence[date],
+    dividendes: Iterable[tuple[date, float]],
+) -> list[float]:
     """Ajuste une série de clôtures des dividendes détachés, du plus récent au plus ancien."""
     prix = list(clotures)
     for date_detachement, montant in sorted(dividendes, reverse=True):

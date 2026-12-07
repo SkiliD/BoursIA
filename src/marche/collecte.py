@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -64,10 +65,10 @@ def _valeur(tableau, position: int):
 
 
 def normaliser(code: str, donnees: pd.DataFrame, source: str = "yfinance") -> tuple[list[tuple], list[tuple]]:
-    """Transforme un DataFrame Yahoo en lignes de prix et d'opérations.
+    """Transforme une réponse Yahoo en lignes de prix et d'opérations.
 
-    Lecture colonne par colonne (`to_numpy`) plutôt que `iterrows` : mesuré ×19
-    sur 57 600 lignes (3,6 s -> 0,2 s), soit ~10 s par passage complet.
+    Lecture par colonnes (`to_numpy`) : 19 fois plus rapide qu'`iterrows` sur
+    57 600 lignes.
     """
     prix: list[tuple] = []
     operations: list[tuple] = []
@@ -122,27 +123,34 @@ def collecter_prix(
     dry_run: bool = False,
     limite: int | None = None,
 ) -> ResultatPrix:
+    """Télécharge les prix par lots et les écrit en base.
+
+    Chaque lot ne fait qu'un appel réseau, avec la date de début la plus
+    ancienne du lot. Si Yahoo omet un instrument, il est redemandé seul.
+    """
     parametres = config.parametres
     actifs: list[Actif] = config.instruments_prix[:limite] if limite else config.instruments_prix
     resultat = ResultatPrix(demandes=len(actifs))
     codes = [actif.code for actif in actifs]
-    dernieres = db.dernieres_dates(conn, codes) if not dry_run else db.dernieres_dates(conn, codes)
+    dernieres = db.dernieres_dates(conn, codes)
+    _, fin = fenetre(None, parametres, True, aujourdhui)
 
-    for debut_lot in range(0, len(actifs), parametres.taille_lot):
-        lot = actifs[debut_lot : debut_lot + parametres.taille_lot]
+    for depart in range(0, len(actifs), parametres.taille_lot):
+        lot = actifs[depart : depart + parametres.taille_lot]
+        # Un seul appel pour le lot : on part de la date la plus ancienne.
         debuts = [fenetre(dernieres.get(actif.code), parametres, complet, aujourdhui)[0] for actif in lot]
         debut = min(debuts)
-        _, fin = fenetre(None, parametres, True, aujourdhui)
         try:
             donnees = source.telecharger([actif.code for actif in lot], debut, fin)
         except Exception as exc:
-            resultat.erreurs.append(f"lot {debut_lot // parametres.taille_lot + 1} : {exc}")
+            resultat.erreurs.append(f"lot {depart // parametres.taille_lot + 1} : {exc}")
             resultat.vides.extend(actif.code for actif in lot)
             continue
 
         for actif in lot:
             serie = donnees.get(actif.code)
             if serie is None or serie.empty:
+                # Yahoo omet parfois un ticker dans une réponse groupée.
                 try:
                     serie = source.telecharger([actif.code], debut, fin).get(actif.code)
                 except Exception as exc:
@@ -157,14 +165,13 @@ def collecter_prix(
                 continue
             resultat.ok += 1
             resultat.prix_recus += len(lignes_prix)
+            # Seules les lignes postérieures à la dernière date connue sont neuves.
             precedent = dernieres.get(actif.code)
             resultat.prix_nouveaux += sum(1 for ligne in lignes_prix if precedent is None or ligne[1] > precedent)
             if not dry_run:
                 resultat.prix_ecrits += db.upsert_prix(conn, lignes_prix)
                 resultat.operations_ecrites += db.upsert_operations(conn, lignes_operations)
-        if debut_lot + parametres.taille_lot < len(actifs):
-            import time
-
+        if depart + parametres.taille_lot < len(actifs):
             time.sleep(parametres.pause_entre_lots_s)
     return resultat
 
@@ -176,18 +183,22 @@ def collecter_bce(
     aujourdhui: date,
     dry_run: bool = False,
 ) -> ResultatBCE:
+    """Télécharge les séries BCE en parallèle et les écrit en base."""
     parametres = config.parametres
     resultat = ResultatBCE(demandes=len(config.series_bce))
-    debut, fin = fenetre(None, parametres, True, aujourdhui)
+    codes = [actif.code for actif in config.series_bce]
+    dernieres = db.dernieres_dates_series(conn, codes)
+    _, fin = fenetre(None, parametres, True, aujourdhui)
+    fin_bce = fin - timedelta(days=1)
 
     def telecharger(actif: Actif) -> tuple[Actif, list[tuple[date, float]] | None, Exception | None]:
+        debut, _ = fenetre(dernieres.get(actif.code), parametres, False, aujourdhui)
         try:
-            return actif, source.telecharger(actif.code, debut, fin - timedelta(days=1)), None
+            return actif, source.telecharger(actif.code, debut, fin_bce), None
         except Exception as exc:  # réseau, série inconnue
             return actif, None, exc
 
-    # Une série BCE prend ~1 s, et onze séries se téléchargent sans risque en parallèle :
-    # six requêtes simultanées divisent le temps de la BCE sans déclencher de limitation.
+    # Six requêtes simultanées : les onze séries reviennent en ~0,2 s, sans limitation.
     with ThreadPoolExecutor(max_workers=min(6, len(config.series_bce) or 1)) as groupe:
         reponses = list(groupe.map(telecharger, config.series_bce))
 
